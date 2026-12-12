@@ -178,8 +178,8 @@ function optimize(){
  $("optimizerResults").innerHTML=results.map((r,i)=>'<article class="result-card"><div class="result-top"><b>#'+(i+1)+'　'+safe(p.name)+'</b><strong>'+r.score.toFixed(2)+' pt</strong></div><div class="result-pieces">'+r.items.map(a=>'<div><b>'+SLOT_NAMES[a.slot]+'</b><span>'+safe(a.set)+'</span><small>'+safe(a.main)+' · +'+a.level+'</small></div>').join("")+'</div><p class="muted">メインOP・サブOP・対応2セット効果の重み付け評価。4セット固有効果や実ダメージ順位は保証しません。</p></article>').join("");
 }
 
-const DAMAGE_FIELDS=["dAtk","dMultiplier","dFlat","dBonus","dCritRate","dCritDmg","dCharLevel","dEnemyLevel","dRes","dDefShred","dDefIgnore","dReaction"];
-const DAMAGE_DEFAULTS={dAtk:2000,dMultiplier:200,dFlat:0,dBonus:46.6,dCritRate:70,dCritDmg:140,dCharLevel:90,dEnemyLevel:90,dRes:10,dDefShred:0,dDefIgnore:0,dReaction:1};
+const DAMAGE_FIELDS=["dAtk","dMultiplier","dFlat","dBonus","dElementalMastery","dReactionBonus","dCritRate","dCritDmg","dCharLevel","dEnemyLevel","dRes","dDefShred","dDefIgnore","dReaction"];
+const DAMAGE_DEFAULTS={dAtk:2000,dMultiplier:200,dFlat:0,dBonus:46.6,dElementalMastery:0,dReactionBonus:0,dCritRate:70,dCritDmg:140,dCharLevel:90,dEnemyLevel:90,dRes:10,dDefShred:0,dDefIgnore:0,dReaction:1};
 function calculateDamage(){
  const v={};for(const id of DAMAGE_FIELDS){const el=$(id);v[id]=Number(el.value);if(!Number.isFinite(v[id]))v[id]=DAMAGE_DEFAULTS[id];}
  const atk=Math.max(0,v.dAtk),mult=Math.max(0,v.dMultiplier)/100,flat=Math.max(0,v.dFlat);
@@ -189,11 +189,11 @@ function calculateDamage(){
  const res=v.dRes/100;
  const defense=(charLv+100)/((charLv+100)+(enemyLv+100)*(1-shred)*(1-ignore));
  const resistance=res<0?1-res/2:res<0.75?1-res:1/(4*res+1);
- const reaction=Math.max(0,v.dReaction);
+ const reactionBase=Math.max(0,v.dReaction);const em=Math.max(0,v.dElementalMastery);const reaction=reactionBase>1?reactionBase*(1+(2.78*em/(em+1400))+Math.max(0,v.dReactionBonus)/100):1;
  const before=(atk*mult+flat)*(1+v.dBonus/100)*reaction;
  const normal=before*defense*resistance;
  const crit=normal*(1+cd),average=normal*(1+cr*cd);
- $("damageResults").innerHTML='<div class="damage-summary"><div><span>非会心ダメージ</span><strong>'+Math.round(normal).toLocaleString("ja-JP")+'</strong></div><div><span>会心ダメージ</span><strong>'+Math.round(crit).toLocaleString("ja-JP")+'</strong></div><div><span>期待値（平均）</span><strong>'+Math.round(average).toLocaleString("ja-JP")+'</strong></div></div><p class="muted">防御補正 '+(defense*100).toFixed(2)+'% ／ 耐性補正 '+(resistance*100).toFixed(2)+'% ／ 反応倍率 ×'+reaction.toFixed(2)+'</p><p class="muted">会心率は'+(cr*100).toFixed(1)+'%として期待値に反映。会心率100%を超える分は切り捨てています。</p>';
+ $("damageResults").innerHTML='<div class="damage-summary"><div><span>非会心ダメージ</span><strong>'+Math.round(normal).toLocaleString("ja-JP")+'</strong></div><div><span>会心ダメージ</span><strong>'+Math.round(crit).toLocaleString("ja-JP")+'</strong></div><div><span>期待値（平均）</span><strong>'+Math.round(average).toLocaleString("ja-JP")+'</strong></div></div><p class="muted">防御補正 '+(defense*100).toFixed(2)+'% ／ 耐性補正 '+(resistance*100).toFixed(2)+'% ／ 反応倍率 ×'+reaction.toFixed(2)+'（基礎×'+reactionBase.toFixed(2)+'・元素熟知 '+em.toFixed(0)+'）+'</p><p class="muted">会心率は'+(cr*100).toFixed(1)+'%として期待値に反映。会心率100%を超える分は切り捨てています。</p>';
  state.calculator=v;save();
 }
 function restoreDamage(){
