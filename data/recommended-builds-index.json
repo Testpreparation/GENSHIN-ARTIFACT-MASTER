@@ -1,0 +1,1197 @@
+{
+  "source": "Genshin-Impact-Helper-Team/genshin-builds",
+  "branch": "main",
+  "buildCount": 170,
+  "builds": [
+    {
+      "element": "anemo",
+      "rarity": 4,
+      "characterSlug": "faruzan",
+      "buildSlug": "buff-support",
+      "basePath": "src/content/anemo/4/faruzan/buff-support"
+    },
+    {
+      "element": "anemo",
+      "rarity": 4,
+      "characterSlug": "ifa",
+      "buildSlug": "anemo-dps",
+      "basePath": "src/content/anemo/4/ifa/anemo-dps"
+    },
+    {
+      "element": "anemo",
+      "rarity": 4,
+      "characterSlug": "ifa",
+      "buildSlug": "reaction-dps",
+      "basePath": "src/content/anemo/4/ifa/reaction-dps"
+    },
+    {
+      "element": "anemo",
+      "rarity": 4,
+      "characterSlug": "jahoda",
+      "buildSlug": "off-field-reaction-dps-heal-support",
+      "basePath": "src/content/anemo/4/jahoda/off-field-reaction-dps-heal-support"
+    },
+    {
+      "element": "anemo",
+      "rarity": 4,
+      "characterSlug": "lan-yan",
+      "buildSlug": "artifacts-substats.json",
+      "basePath": "src/content/anemo/4/lan-yan/artifacts-substats.json"
+    },
+    {
+      "element": "anemo",
+      "rarity": 4,
+      "characterSlug": "lynette",
+      "buildSlug": "off-field-dps",
+      "basePath": "src/content/anemo/4/lynette/off-field-dps"
+    },
+    {
+      "element": "anemo",
+      "rarity": 4,
+      "characterSlug": "prune",
+      "buildSlug": "buff-support",
+      "basePath": "src/content/anemo/4/prune/buff-support"
+    },
+    {
+      "element": "anemo",
+      "rarity": 4,
+      "characterSlug": "sayu",
+      "buildSlug": "heal-support",
+      "basePath": "src/content/anemo/4/sayu/heal-support"
+    },
+    {
+      "element": "anemo",
+      "rarity": 4,
+      "characterSlug": "shikanoin-heizou",
+      "buildSlug": "anemo-dps",
+      "basePath": "src/content/anemo/4/shikanoin-heizou/anemo-dps"
+    },
+    {
+      "element": "anemo",
+      "rarity": 4,
+      "characterSlug": "sucrose",
+      "buildSlug": "em-support",
+      "basePath": "src/content/anemo/4/sucrose/em-support"
+    },
+    {
+      "element": "anemo",
+      "rarity": 5,
+      "characterSlug": "chasca",
+      "buildSlug": "dps",
+      "basePath": "src/content/anemo/5/chasca/dps"
+    },
+    {
+      "element": "anemo",
+      "rarity": 5,
+      "characterSlug": "jean",
+      "buildSlug": "heal-support-damage",
+      "basePath": "src/content/anemo/5/jean/heal-support-damage"
+    },
+    {
+      "element": "anemo",
+      "rarity": 5,
+      "characterSlug": "jean",
+      "buildSlug": "reaction-dps",
+      "basePath": "src/content/anemo/5/jean/reaction-dps"
+    },
+    {
+      "element": "anemo",
+      "rarity": 5,
+      "characterSlug": "kaedehara-kazuha",
+      "buildSlug": "reaction-dps-buff-support",
+      "basePath": "src/content/anemo/5/kaedehara-kazuha/reaction-dps-buff-support"
+    },
+    {
+      "element": "anemo",
+      "rarity": 5,
+      "characterSlug": "traveler",
+      "buildSlug": "anemo-quickswap-support",
+      "basePath": "src/content/anemo/5/traveler/anemo-quickswap-support"
+    },
+    {
+      "element": "anemo",
+      "rarity": 5,
+      "characterSlug": "varka",
+      "buildSlug": "dps",
+      "basePath": "src/content/anemo/5/varka/dps"
+    },
+    {
+      "element": "anemo",
+      "rarity": 5,
+      "characterSlug": "venti",
+      "buildSlug": "artifacts-substats.json",
+      "basePath": "src/content/anemo/5/venti/artifacts-substats.json"
+    },
+    {
+      "element": "anemo",
+      "rarity": 5,
+      "characterSlug": "vesna",
+      "buildSlug": "dps",
+      "basePath": "src/content/anemo/5/vesna/dps"
+    },
+    {
+      "element": "anemo",
+      "rarity": 5,
+      "characterSlug": "wanderer",
+      "buildSlug": "dps",
+      "basePath": "src/content/anemo/5/wanderer/dps"
+    },
+    {
+      "element": "anemo",
+      "rarity": 5,
+      "characterSlug": "xianyun",
+      "buildSlug": "artifacts-substats.json",
+      "basePath": "src/content/anemo/5/xianyun/artifacts-substats.json"
+    },
+    {
+      "element": "anemo",
+      "rarity": 5,
+      "characterSlug": "xiao",
+      "buildSlug": "dps",
+      "basePath": "src/content/anemo/5/xiao/dps"
+    },
+    {
+      "element": "anemo",
+      "rarity": 5,
+      "characterSlug": "yumemizuki-mizuki",
+      "buildSlug": "reaction-dps",
+      "basePath": "src/content/anemo/5/yumemizuki-mizuki/reaction-dps"
+    },
+    {
+      "element": "anemo",
+      "rarity": 5,
+      "characterSlug": "yumemizuki-mizuki",
+      "buildSlug": "stellar-swirl",
+      "basePath": "src/content/anemo/5/yumemizuki-mizuki/stellar-swirl"
+    },
+    {
+      "element": "cryo",
+      "rarity": 4,
+      "characterSlug": "charlotte",
+      "buildSlug": "heal-support",
+      "basePath": "src/content/cryo/4/charlotte/heal-support"
+    },
+    {
+      "element": "cryo",
+      "rarity": 4,
+      "characterSlug": "chongyun",
+      "buildSlug": "artifacts-substats.json",
+      "basePath": "src/content/cryo/4/chongyun/artifacts-substats.json"
+    },
+    {
+      "element": "cryo",
+      "rarity": 4,
+      "characterSlug": "diona",
+      "buildSlug": "heal-shield-support",
+      "basePath": "src/content/cryo/4/diona/heal-shield-support"
+    },
+    {
+      "element": "cryo",
+      "rarity": 4,
+      "characterSlug": "freminet",
+      "buildSlug": "cryo-dps",
+      "basePath": "src/content/cryo/4/freminet/cryo-dps"
+    },
+    {
+      "element": "cryo",
+      "rarity": 4,
+      "characterSlug": "freminet",
+      "buildSlug": "physical-dps",
+      "basePath": "src/content/cryo/4/freminet/physical-dps"
+    },
+    {
+      "element": "cryo",
+      "rarity": 4,
+      "characterSlug": "kaeya",
+      "buildSlug": "freeze-mono-cryo",
+      "basePath": "src/content/cryo/4/kaeya/freeze-mono-cryo"
+    },
+    {
+      "element": "cryo",
+      "rarity": 4,
+      "characterSlug": "kaeya",
+      "buildSlug": "reverse-melt",
+      "basePath": "src/content/cryo/4/kaeya/reverse-melt"
+    },
+    {
+      "element": "cryo",
+      "rarity": 4,
+      "characterSlug": "layla",
+      "buildSlug": "shield-support-damage",
+      "basePath": "src/content/cryo/4/layla/shield-support-damage"
+    },
+    {
+      "element": "cryo",
+      "rarity": 4,
+      "characterSlug": "layla",
+      "buildSlug": "shield-support",
+      "basePath": "src/content/cryo/4/layla/shield-support"
+    },
+    {
+      "element": "cryo",
+      "rarity": 4,
+      "characterSlug": "mika",
+      "buildSlug": "heal-buff-support",
+      "basePath": "src/content/cryo/4/mika/heal-buff-support"
+    },
+    {
+      "element": "cryo",
+      "rarity": 4,
+      "characterSlug": "rosaria",
+      "buildSlug": "buff-support",
+      "basePath": "src/content/cryo/4/rosaria/buff-support"
+    },
+    {
+      "element": "cryo",
+      "rarity": 4,
+      "characterSlug": "rosaria",
+      "buildSlug": "freeze",
+      "basePath": "src/content/cryo/4/rosaria/freeze"
+    },
+    {
+      "element": "cryo",
+      "rarity": 4,
+      "characterSlug": "rosaria",
+      "buildSlug": "reverse-melt",
+      "basePath": "src/content/cryo/4/rosaria/reverse-melt"
+    },
+    {
+      "element": "cryo",
+      "rarity": 5,
+      "characterSlug": "aloy",
+      "buildSlug": "burst-support",
+      "basePath": "src/content/cryo/5/aloy/burst-support"
+    },
+    {
+      "element": "cryo",
+      "rarity": 5,
+      "characterSlug": "citlali",
+      "buildSlug": "buff-support",
+      "basePath": "src/content/cryo/5/citlali/buff-support"
+    },
+    {
+      "element": "cryo",
+      "rarity": 5,
+      "characterSlug": "escoffier",
+      "buildSlug": "artifacts-substats.json",
+      "basePath": "src/content/cryo/5/escoffier/artifacts-substats.json"
+    },
+    {
+      "element": "cryo",
+      "rarity": 5,
+      "characterSlug": "eula",
+      "buildSlug": "dps",
+      "basePath": "src/content/cryo/5/eula/dps"
+    },
+    {
+      "element": "cryo",
+      "rarity": 5,
+      "characterSlug": "ganyu",
+      "buildSlug": "freeze-dps",
+      "basePath": "src/content/cryo/5/ganyu/freeze-dps"
+    },
+    {
+      "element": "cryo",
+      "rarity": 5,
+      "characterSlug": "ganyu",
+      "buildSlug": "melt-dps",
+      "basePath": "src/content/cryo/5/ganyu/melt-dps"
+    },
+    {
+      "element": "cryo",
+      "rarity": 5,
+      "characterSlug": "ganyu",
+      "buildSlug": "mono-cryo-dps",
+      "basePath": "src/content/cryo/5/ganyu/mono-cryo-dps"
+    },
+    {
+      "element": "cryo",
+      "rarity": 5,
+      "characterSlug": "kamisato-ayaka",
+      "buildSlug": "dps",
+      "basePath": "src/content/cryo/5/kamisato-ayaka/dps"
+    },
+    {
+      "element": "cryo",
+      "rarity": 5,
+      "characterSlug": "lohen",
+      "buildSlug": "dps",
+      "basePath": "src/content/cryo/5/lohen/dps"
+    },
+    {
+      "element": "cryo",
+      "rarity": 5,
+      "characterSlug": "odette",
+      "buildSlug": "off-field-dps",
+      "basePath": "src/content/cryo/5/odette/off-field-dps"
+    },
+    {
+      "element": "cryo",
+      "rarity": 5,
+      "characterSlug": "qiqi",
+      "buildSlug": "heal-support",
+      "basePath": "src/content/cryo/5/qiqi/heal-support"
+    },
+    {
+      "element": "cryo",
+      "rarity": 5,
+      "characterSlug": "sandrone",
+      "buildSlug": "dps",
+      "basePath": "src/content/cryo/5/sandrone/dps"
+    },
+    {
+      "element": "cryo",
+      "rarity": 5,
+      "characterSlug": "shenhe",
+      "buildSlug": "buff-support",
+      "basePath": "src/content/cryo/5/shenhe/buff-support"
+    },
+    {
+      "element": "cryo",
+      "rarity": 5,
+      "characterSlug": "skirk",
+      "buildSlug": "dps",
+      "basePath": "src/content/cryo/5/skirk/dps"
+    },
+    {
+      "element": "cryo",
+      "rarity": 5,
+      "characterSlug": "traveler",
+      "buildSlug": "stellar-glimmer-dps",
+      "basePath": "src/content/cryo/5/traveler/stellar-glimmer-dps"
+    },
+    {
+      "element": "cryo",
+      "rarity": 5,
+      "characterSlug": "traveler",
+      "buildSlug": "stellar-glimmer-support",
+      "basePath": "src/content/cryo/5/traveler/stellar-glimmer-support"
+    },
+    {
+      "element": "cryo",
+      "rarity": 5,
+      "characterSlug": "wriothesley",
+      "buildSlug": "melt-dps",
+      "basePath": "src/content/cryo/5/wriothesley/melt-dps"
+    },
+    {
+      "element": "cryo",
+      "rarity": 5,
+      "characterSlug": "wriothesley",
+      "buildSlug": "mono-cryo-freeze-dps",
+      "basePath": "src/content/cryo/5/wriothesley/mono-cryo-freeze-dps"
+    },
+    {
+      "element": "cryo",
+      "rarity": 5,
+      "characterSlug": "wriothesley",
+      "buildSlug": "stellar-conduct-dps",
+      "basePath": "src/content/cryo/5/wriothesley/stellar-conduct-dps"
+    },
+    {
+      "element": "dendro",
+      "rarity": 4,
+      "characterSlug": "collei",
+      "buildSlug": "reaction-support",
+      "basePath": "src/content/dendro/4/collei/reaction-support"
+    },
+    {
+      "element": "dendro",
+      "rarity": 4,
+      "characterSlug": "kaveh",
+      "buildSlug": "bloom-burgeon-driver",
+      "basePath": "src/content/dendro/4/kaveh/bloom-burgeon-driver"
+    },
+    {
+      "element": "dendro",
+      "rarity": 4,
+      "characterSlug": "kirara",
+      "buildSlug": "shield-support",
+      "basePath": "src/content/dendro/4/kirara/shield-support"
+    },
+    {
+      "element": "dendro",
+      "rarity": 4,
+      "characterSlug": "yaoyao",
+      "buildSlug": "heal-support",
+      "basePath": "src/content/dendro/4/yaoyao/heal-support"
+    },
+    {
+      "element": "dendro",
+      "rarity": 5,
+      "characterSlug": "alhaitham",
+      "buildSlug": "spread-dps",
+      "basePath": "src/content/dendro/5/alhaitham/spread-dps"
+    },
+    {
+      "element": "dendro",
+      "rarity": 5,
+      "characterSlug": "baizhu",
+      "buildSlug": "heal-support",
+      "basePath": "src/content/dendro/5/baizhu/heal-support"
+    },
+    {
+      "element": "dendro",
+      "rarity": 5,
+      "characterSlug": "emilie",
+      "buildSlug": "off-field-dps",
+      "basePath": "src/content/dendro/5/emilie/off-field-dps"
+    },
+    {
+      "element": "dendro",
+      "rarity": 5,
+      "characterSlug": "kinich",
+      "buildSlug": "dps",
+      "basePath": "src/content/dendro/5/kinich/dps"
+    },
+    {
+      "element": "dendro",
+      "rarity": 5,
+      "characterSlug": "lauma",
+      "buildSlug": "artifacts-substats.json",
+      "basePath": "src/content/dendro/5/lauma/artifacts-substats.json"
+    },
+    {
+      "element": "dendro",
+      "rarity": 5,
+      "characterSlug": "nahida",
+      "buildSlug": "buff-support-damage",
+      "basePath": "src/content/dendro/5/nahida/buff-support-damage"
+    },
+    {
+      "element": "dendro",
+      "rarity": 5,
+      "characterSlug": "nefer",
+      "buildSlug": "dps",
+      "basePath": "src/content/dendro/5/nefer/dps"
+    },
+    {
+      "element": "dendro",
+      "rarity": 5,
+      "characterSlug": "tighnari",
+      "buildSlug": "quick-swap-dps",
+      "basePath": "src/content/dendro/5/tighnari/quick-swap-dps"
+    },
+    {
+      "element": "dendro",
+      "rarity": 5,
+      "characterSlug": "traveler",
+      "buildSlug": "reaction-support",
+      "basePath": "src/content/dendro/5/traveler/reaction-support"
+    },
+    {
+      "element": "electro",
+      "rarity": 4,
+      "characterSlug": "alyosha",
+      "buildSlug": "buff-support",
+      "basePath": "src/content/electro/4/alyosha/buff-support"
+    },
+    {
+      "element": "electro",
+      "rarity": 4,
+      "characterSlug": "beidou",
+      "buildSlug": "artifacts-substats.json",
+      "basePath": "src/content/electro/4/beidou/artifacts-substats.json"
+    },
+    {
+      "element": "electro",
+      "rarity": 4,
+      "characterSlug": "dori",
+      "buildSlug": "heal-support",
+      "basePath": "src/content/electro/4/dori/heal-support"
+    },
+    {
+      "element": "electro",
+      "rarity": 4,
+      "characterSlug": "fischl",
+      "buildSlug": "off-field-aggravate-dps",
+      "basePath": "src/content/electro/4/fischl/off-field-aggravate-dps"
+    },
+    {
+      "element": "electro",
+      "rarity": 4,
+      "characterSlug": "fischl",
+      "buildSlug": "off-field-dps",
+      "basePath": "src/content/electro/4/fischl/off-field-dps"
+    },
+    {
+      "element": "electro",
+      "rarity": 4,
+      "characterSlug": "iansan",
+      "buildSlug": "buff-support",
+      "basePath": "src/content/electro/4/iansan/buff-support"
+    },
+    {
+      "element": "electro",
+      "rarity": 4,
+      "characterSlug": "kujou-sara",
+      "buildSlug": "buff-support-damage",
+      "basePath": "src/content/electro/4/kujou-sara/buff-support-damage"
+    },
+    {
+      "element": "electro",
+      "rarity": 4,
+      "characterSlug": "kuki-shinobu",
+      "buildSlug": "heal-support",
+      "basePath": "src/content/electro/4/kuki-shinobu/heal-support"
+    },
+    {
+      "element": "electro",
+      "rarity": 4,
+      "characterSlug": "kuki-shinobu",
+      "buildSlug": "hyperbloom",
+      "basePath": "src/content/electro/4/kuki-shinobu/hyperbloom"
+    },
+    {
+      "element": "electro",
+      "rarity": 4,
+      "characterSlug": "lisa",
+      "buildSlug": "aggravate-dps",
+      "basePath": "src/content/electro/4/lisa/aggravate-dps"
+    },
+    {
+      "element": "electro",
+      "rarity": 4,
+      "characterSlug": "lisa",
+      "buildSlug": "off-field-dps-support",
+      "basePath": "src/content/electro/4/lisa/off-field-dps-support"
+    },
+    {
+      "element": "electro",
+      "rarity": 4,
+      "characterSlug": "lisa",
+      "buildSlug": "reaction-dps",
+      "basePath": "src/content/electro/4/lisa/reaction-dps"
+    },
+    {
+      "element": "electro",
+      "rarity": 4,
+      "characterSlug": "ororon",
+      "buildSlug": "artifacts-substats.json",
+      "basePath": "src/content/electro/4/ororon/artifacts-substats.json"
+    },
+    {
+      "element": "electro",
+      "rarity": 4,
+      "characterSlug": "razor",
+      "buildSlug": "dps",
+      "basePath": "src/content/electro/4/razor/dps"
+    },
+    {
+      "element": "electro",
+      "rarity": 4,
+      "characterSlug": "razor",
+      "buildSlug": "hyperbloom-reaction-dps",
+      "basePath": "src/content/electro/4/razor/hyperbloom-reaction-dps"
+    },
+    {
+      "element": "electro",
+      "rarity": 4,
+      "characterSlug": "sethos",
+      "buildSlug": "artifacts-substats.json",
+      "basePath": "src/content/electro/4/sethos/artifacts-substats.json"
+    },
+    {
+      "element": "electro",
+      "rarity": 4,
+      "characterSlug": "valeriy",
+      "buildSlug": "buff-shield-support",
+      "basePath": "src/content/electro/4/valeriy/buff-shield-support"
+    },
+    {
+      "element": "electro",
+      "rarity": 5,
+      "characterSlug": "clorinde",
+      "buildSlug": "electro-dendro-dps",
+      "basePath": "src/content/electro/5/clorinde/electro-dendro-dps"
+    },
+    {
+      "element": "electro",
+      "rarity": 5,
+      "characterSlug": "clorinde",
+      "buildSlug": "electro-dps",
+      "basePath": "src/content/electro/5/clorinde/electro-dps"
+    },
+    {
+      "element": "electro",
+      "rarity": 5,
+      "characterSlug": "cyno",
+      "buildSlug": "electro-dps",
+      "basePath": "src/content/electro/5/cyno/electro-dps"
+    },
+    {
+      "element": "electro",
+      "rarity": 5,
+      "characterSlug": "cyno",
+      "buildSlug": "stellar-conduct-dps",
+      "basePath": "src/content/electro/5/cyno/stellar-conduct-dps"
+    },
+    {
+      "element": "electro",
+      "rarity": 5,
+      "characterSlug": "flins",
+      "buildSlug": "dps",
+      "basePath": "src/content/electro/5/flins/dps"
+    },
+    {
+      "element": "electro",
+      "rarity": 5,
+      "characterSlug": "ineffa",
+      "buildSlug": "off-field-dps-buff-shield-support",
+      "basePath": "src/content/electro/5/ineffa/off-field-dps-buff-shield-support"
+    },
+    {
+      "element": "electro",
+      "rarity": 5,
+      "characterSlug": "keqing",
+      "buildSlug": "aggravate-dps",
+      "basePath": "src/content/electro/5/keqing/aggravate-dps"
+    },
+    {
+      "element": "electro",
+      "rarity": 5,
+      "characterSlug": "keqing",
+      "buildSlug": "quickbloom-dps",
+      "basePath": "src/content/electro/5/keqing/quickbloom-dps"
+    },
+    {
+      "element": "electro",
+      "rarity": 5,
+      "characterSlug": "mitya",
+      "buildSlug": "off-field-dps",
+      "basePath": "src/content/electro/5/mitya/off-field-dps"
+    },
+    {
+      "element": "electro",
+      "rarity": 5,
+      "characterSlug": "mitya",
+      "buildSlug": "on-field-dps",
+      "basePath": "src/content/electro/5/mitya/on-field-dps"
+    },
+    {
+      "element": "electro",
+      "rarity": 5,
+      "characterSlug": "shogun-raiden",
+      "buildSlug": "dps-energy-support",
+      "basePath": "src/content/electro/5/shogun-raiden/dps-energy-support"
+    },
+    {
+      "element": "electro",
+      "rarity": 5,
+      "characterSlug": "shogun-raiden",
+      "buildSlug": "hyperbloom",
+      "basePath": "src/content/electro/5/shogun-raiden/hyperbloom"
+    },
+    {
+      "element": "electro",
+      "rarity": 5,
+      "characterSlug": "traveler",
+      "buildSlug": "energy-support",
+      "basePath": "src/content/electro/5/traveler/energy-support"
+    },
+    {
+      "element": "electro",
+      "rarity": 5,
+      "characterSlug": "varesa",
+      "buildSlug": "plunge-dps",
+      "basePath": "src/content/electro/5/varesa/plunge-dps"
+    },
+    {
+      "element": "electro",
+      "rarity": 5,
+      "characterSlug": "yae-miko",
+      "buildSlug": "artifacts-substats.json",
+      "basePath": "src/content/electro/5/yae-miko/artifacts-substats.json"
+    },
+    {
+      "element": "geo",
+      "rarity": 4,
+      "characterSlug": "gorou",
+      "buildSlug": "buff-support",
+      "basePath": "src/content/geo/4/gorou/buff-support"
+    },
+    {
+      "element": "geo",
+      "rarity": 4,
+      "characterSlug": "illuga",
+      "buildSlug": "buff-support",
+      "basePath": "src/content/geo/4/illuga/buff-support"
+    },
+    {
+      "element": "geo",
+      "rarity": 4,
+      "characterSlug": "kachina",
+      "buildSlug": "buff-reaction-support",
+      "basePath": "src/content/geo/4/kachina/buff-reaction-support"
+    },
+    {
+      "element": "geo",
+      "rarity": 4,
+      "characterSlug": "ningguang",
+      "buildSlug": "dps",
+      "basePath": "src/content/geo/4/ningguang/dps"
+    },
+    {
+      "element": "geo",
+      "rarity": 4,
+      "characterSlug": "noelle",
+      "buildSlug": "dps-lunar-crystallize",
+      "basePath": "src/content/geo/4/noelle/dps-lunar-crystallize"
+    },
+    {
+      "element": "geo",
+      "rarity": 4,
+      "characterSlug": "noelle",
+      "buildSlug": "dps",
+      "basePath": "src/content/geo/4/noelle/dps"
+    },
+    {
+      "element": "geo",
+      "rarity": 4,
+      "characterSlug": "noelle",
+      "buildSlug": "driver",
+      "basePath": "src/content/geo/4/noelle/driver"
+    },
+    {
+      "element": "geo",
+      "rarity": 4,
+      "characterSlug": "yun-jin",
+      "buildSlug": "buff-support",
+      "basePath": "src/content/geo/4/yun-jin/buff-support"
+    },
+    {
+      "element": "geo",
+      "rarity": 5,
+      "characterSlug": "albedo",
+      "buildSlug": "off-field-dps",
+      "basePath": "src/content/geo/5/albedo/off-field-dps"
+    },
+    {
+      "element": "geo",
+      "rarity": 5,
+      "characterSlug": "arataki-itto",
+      "buildSlug": "dps",
+      "basePath": "src/content/geo/5/arataki-itto/dps"
+    },
+    {
+      "element": "geo",
+      "rarity": 5,
+      "characterSlug": "chiori",
+      "buildSlug": "off-field-dps",
+      "basePath": "src/content/geo/5/chiori/off-field-dps"
+    },
+    {
+      "element": "geo",
+      "rarity": 5,
+      "characterSlug": "linnea",
+      "buildSlug": "off-field-dps-buff-heal-support",
+      "basePath": "src/content/geo/5/linnea/off-field-dps-buff-heal-support"
+    },
+    {
+      "element": "geo",
+      "rarity": 5,
+      "characterSlug": "navia",
+      "buildSlug": "dps",
+      "basePath": "src/content/geo/5/navia/dps"
+    },
+    {
+      "element": "geo",
+      "rarity": 5,
+      "characterSlug": "traveler",
+      "buildSlug": "geo-quickswap-dps-and-support",
+      "basePath": "src/content/geo/5/traveler/geo-quickswap-dps-and-support"
+    },
+    {
+      "element": "geo",
+      "rarity": 5,
+      "characterSlug": "xilonen",
+      "buildSlug": "buff-heal-support",
+      "basePath": "src/content/geo/5/xilonen/buff-heal-support"
+    },
+    {
+      "element": "geo",
+      "rarity": 5,
+      "characterSlug": "zhongli",
+      "buildSlug": "burst-support",
+      "basePath": "src/content/geo/5/zhongli/burst-support"
+    },
+    {
+      "element": "geo",
+      "rarity": 5,
+      "characterSlug": "zhongli",
+      "buildSlug": "shield-support",
+      "basePath": "src/content/geo/5/zhongli/shield-support"
+    },
+    {
+      "element": "geo",
+      "rarity": 5,
+      "characterSlug": "zibai",
+      "buildSlug": "dps",
+      "basePath": "src/content/geo/5/zibai/dps"
+    },
+    {
+      "element": "hydro",
+      "rarity": 4,
+      "characterSlug": "aino",
+      "buildSlug": "reaction-support",
+      "basePath": "src/content/hydro/4/aino/reaction-support"
+    },
+    {
+      "element": "hydro",
+      "rarity": 4,
+      "characterSlug": "barbara",
+      "buildSlug": "bloom-dps",
+      "basePath": "src/content/hydro/4/barbara/bloom-dps"
+    },
+    {
+      "element": "hydro",
+      "rarity": 4,
+      "characterSlug": "barbara",
+      "buildSlug": "heal-support",
+      "basePath": "src/content/hydro/4/barbara/heal-support"
+    },
+    {
+      "element": "hydro",
+      "rarity": 4,
+      "characterSlug": "candace",
+      "buildSlug": "buff-support",
+      "basePath": "src/content/hydro/4/candace/buff-support"
+    },
+    {
+      "element": "hydro",
+      "rarity": 4,
+      "characterSlug": "dahlia",
+      "buildSlug": "shield-support",
+      "basePath": "src/content/hydro/4/dahlia/shield-support"
+    },
+    {
+      "element": "hydro",
+      "rarity": 4,
+      "characterSlug": "xingqiu",
+      "buildSlug": "artifacts-substats.json",
+      "basePath": "src/content/hydro/4/xingqiu/artifacts-substats.json"
+    },
+    {
+      "element": "hydro",
+      "rarity": 5,
+      "characterSlug": "columbina",
+      "buildSlug": "artifacts-substats.json",
+      "basePath": "src/content/hydro/5/columbina/artifacts-substats.json"
+    },
+    {
+      "element": "hydro",
+      "rarity": 5,
+      "characterSlug": "columbina",
+      "buildSlug": "high-energy-requirement",
+      "basePath": "src/content/hydro/5/columbina/high-energy-requirement"
+    },
+    {
+      "element": "hydro",
+      "rarity": 5,
+      "characterSlug": "furina",
+      "buildSlug": "artifacts-substats.json",
+      "basePath": "src/content/hydro/5/furina/artifacts-substats.json"
+    },
+    {
+      "element": "hydro",
+      "rarity": 5,
+      "characterSlug": "kamisato-ayato",
+      "buildSlug": "dps",
+      "basePath": "src/content/hydro/5/kamisato-ayato/dps"
+    },
+    {
+      "element": "hydro",
+      "rarity": 5,
+      "characterSlug": "mona",
+      "buildSlug": "buff-support",
+      "basePath": "src/content/hydro/5/mona/buff-support"
+    },
+    {
+      "element": "hydro",
+      "rarity": 5,
+      "characterSlug": "mualani",
+      "buildSlug": "vaporize-dps",
+      "basePath": "src/content/hydro/5/mualani/vaporize-dps"
+    },
+    {
+      "element": "hydro",
+      "rarity": 5,
+      "characterSlug": "neuvillette",
+      "buildSlug": "dps",
+      "basePath": "src/content/hydro/5/neuvillette/dps"
+    },
+    {
+      "element": "hydro",
+      "rarity": 5,
+      "characterSlug": "nilou",
+      "buildSlug": "bloom-support",
+      "basePath": "src/content/hydro/5/nilou/bloom-support"
+    },
+    {
+      "element": "hydro",
+      "rarity": 5,
+      "characterSlug": "sangonomiya-kokomi",
+      "buildSlug": "bloom-dps",
+      "basePath": "src/content/hydro/5/sangonomiya-kokomi/bloom-dps"
+    },
+    {
+      "element": "hydro",
+      "rarity": 5,
+      "characterSlug": "sangonomiya-kokomi",
+      "buildSlug": "dps",
+      "basePath": "src/content/hydro/5/sangonomiya-kokomi/dps"
+    },
+    {
+      "element": "hydro",
+      "rarity": 5,
+      "characterSlug": "sangonomiya-kokomi",
+      "buildSlug": "heal-support",
+      "basePath": "src/content/hydro/5/sangonomiya-kokomi/heal-support"
+    },
+    {
+      "element": "hydro",
+      "rarity": 5,
+      "characterSlug": "sigewinne",
+      "buildSlug": "heal-support",
+      "basePath": "src/content/hydro/5/sigewinne/heal-support"
+    },
+    {
+      "element": "hydro",
+      "rarity": 5,
+      "characterSlug": "tartaglia",
+      "buildSlug": "dps",
+      "basePath": "src/content/hydro/5/tartaglia/dps"
+    },
+    {
+      "element": "hydro",
+      "rarity": 5,
+      "characterSlug": "traveler",
+      "buildSlug": "support",
+      "basePath": "src/content/hydro/5/traveler/support"
+    },
+    {
+      "element": "hydro",
+      "rarity": 5,
+      "characterSlug": "vodyanitsa",
+      "buildSlug": "heal-buff-support",
+      "basePath": "src/content/hydro/5/vodyanitsa/heal-buff-support"
+    },
+    {
+      "element": "hydro",
+      "rarity": 5,
+      "characterSlug": "yelan",
+      "buildSlug": "artifacts-substats.json",
+      "basePath": "src/content/hydro/5/yelan/artifacts-substats.json"
+    },
+    {
+      "element": "pyro",
+      "rarity": 4,
+      "characterSlug": "amber",
+      "buildSlug": "buff-support",
+      "basePath": "src/content/pyro/4/amber/buff-support"
+    },
+    {
+      "element": "pyro",
+      "rarity": 4,
+      "characterSlug": "amber",
+      "buildSlug": "melt-DPS",
+      "basePath": "src/content/pyro/4/amber/melt-DPS"
+    },
+    {
+      "element": "pyro",
+      "rarity": 4,
+      "characterSlug": "bennett",
+      "buildSlug": "support",
+      "basePath": "src/content/pyro/4/bennett/support"
+    },
+    {
+      "element": "pyro",
+      "rarity": 4,
+      "characterSlug": "chevreuse",
+      "buildSlug": "buff-support-damage",
+      "basePath": "src/content/pyro/4/chevreuse/buff-support-damage"
+    },
+    {
+      "element": "pyro",
+      "rarity": 4,
+      "characterSlug": "chevreuse",
+      "buildSlug": "buff-support",
+      "basePath": "src/content/pyro/4/chevreuse/buff-support"
+    },
+    {
+      "element": "pyro",
+      "rarity": 4,
+      "characterSlug": "gaming",
+      "buildSlug": "dps",
+      "basePath": "src/content/pyro/4/gaming/dps"
+    },
+    {
+      "element": "pyro",
+      "rarity": 4,
+      "characterSlug": "thoma",
+      "buildSlug": "burgeon",
+      "basePath": "src/content/pyro/4/thoma/burgeon"
+    },
+    {
+      "element": "pyro",
+      "rarity": 4,
+      "characterSlug": "thoma",
+      "buildSlug": "shield-support",
+      "basePath": "src/content/pyro/4/thoma/shield-support"
+    },
+    {
+      "element": "pyro",
+      "rarity": 4,
+      "characterSlug": "xiangling",
+      "buildSlug": "artifacts-substats.json",
+      "basePath": "src/content/pyro/4/xiangling/artifacts-substats.json"
+    },
+    {
+      "element": "pyro",
+      "rarity": 4,
+      "characterSlug": "xinyan",
+      "buildSlug": "physical-dps",
+      "basePath": "src/content/pyro/4/xinyan/physical-dps"
+    },
+    {
+      "element": "pyro",
+      "rarity": 4,
+      "characterSlug": "xinyan",
+      "buildSlug": "pyro-dps",
+      "basePath": "src/content/pyro/4/xinyan/pyro-dps"
+    },
+    {
+      "element": "pyro",
+      "rarity": 4,
+      "characterSlug": "xinyan",
+      "buildSlug": "shield-support",
+      "basePath": "src/content/pyro/4/xinyan/shield-support"
+    },
+    {
+      "element": "pyro",
+      "rarity": 4,
+      "characterSlug": "yanfei",
+      "buildSlug": "shield-support",
+      "basePath": "src/content/pyro/4/yanfei/shield-support"
+    },
+    {
+      "element": "pyro",
+      "rarity": 4,
+      "characterSlug": "yanfei",
+      "buildSlug": "vaporize-dps",
+      "basePath": "src/content/pyro/4/yanfei/vaporize-dps"
+    },
+    {
+      "element": "pyro",
+      "rarity": 5,
+      "characterSlug": "arlecchino",
+      "buildSlug": "dps",
+      "basePath": "src/content/pyro/5/arlecchino/dps"
+    },
+    {
+      "element": "pyro",
+      "rarity": 5,
+      "characterSlug": "dehya",
+      "buildSlug": "on-field-dps",
+      "basePath": "src/content/pyro/5/dehya/on-field-dps"
+    },
+    {
+      "element": "pyro",
+      "rarity": 5,
+      "characterSlug": "dehya",
+      "buildSlug": "reaction-dps",
+      "basePath": "src/content/pyro/5/dehya/reaction-dps"
+    },
+    {
+      "element": "pyro",
+      "rarity": 5,
+      "characterSlug": "dehya",
+      "buildSlug": "support",
+      "basePath": "src/content/pyro/5/dehya/support"
+    },
+    {
+      "element": "pyro",
+      "rarity": 5,
+      "characterSlug": "diluc",
+      "buildSlug": "dps",
+      "basePath": "src/content/pyro/5/diluc/dps"
+    },
+    {
+      "element": "pyro",
+      "rarity": 5,
+      "characterSlug": "durin",
+      "buildSlug": "support-dps",
+      "basePath": "src/content/pyro/5/durin/support-dps"
+    },
+    {
+      "element": "pyro",
+      "rarity": 5,
+      "characterSlug": "durin",
+      "buildSlug": "vape-melt-dps",
+      "basePath": "src/content/pyro/5/durin/vape-melt-dps"
+    },
+    {
+      "element": "pyro",
+      "rarity": 5,
+      "characterSlug": "hu-tao",
+      "buildSlug": "dps",
+      "basePath": "src/content/pyro/5/hu-tao/dps"
+    },
+    {
+      "element": "pyro",
+      "rarity": 5,
+      "characterSlug": "klee",
+      "buildSlug": "dps",
+      "basePath": "src/content/pyro/5/klee/dps"
+    },
+    {
+      "element": "pyro",
+      "rarity": 5,
+      "characterSlug": "lyney",
+      "buildSlug": "dps",
+      "basePath": "src/content/pyro/5/lyney/dps"
+    },
+    {
+      "element": "pyro",
+      "rarity": 5,
+      "characterSlug": "mavuika",
+      "buildSlug": "dps-buff-support",
+      "basePath": "src/content/pyro/5/mavuika/dps-buff-support"
+    },
+    {
+      "element": "pyro",
+      "rarity": 5,
+      "characterSlug": "nicole",
+      "buildSlug": "shield-buff-support",
+      "basePath": "src/content/pyro/5/nicole/shield-buff-support"
+    },
+    {
+      "element": "pyro",
+      "rarity": 5,
+      "characterSlug": "traveler",
+      "buildSlug": "buff-support",
+      "basePath": "src/content/pyro/5/traveler/buff-support"
+    },
+    {
+      "element": "pyro",
+      "rarity": 5,
+      "characterSlug": "traveler",
+      "buildSlug": "dps",
+      "basePath": "src/content/pyro/5/traveler/dps"
+    },
+    {
+      "element": "pyro",
+      "rarity": 5,
+      "characterSlug": "yoimiya",
+      "buildSlug": "overload-dps",
+      "basePath": "src/content/pyro/5/yoimiya/overload-dps"
+    },
+    {
+      "element": "pyro",
+      "rarity": 5,
+      "characterSlug": "yoimiya",
+      "buildSlug": "vape-melt-dps",
+      "basePath": "src/content/pyro/5/yoimiya/vape-melt-dps"
+    }
+  ]
+}
