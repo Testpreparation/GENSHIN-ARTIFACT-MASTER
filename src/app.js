@@ -12,7 +12,11 @@ function statName(k){return STAT_NAMES[k]||k||"—";}
 function makeId(a){return [a.setKey,a.slot,a.rarity,a.level,a.main,a.substats].join("|");}
 function normalizeGood(data){
  if(!data||typeof data!=="object"||Array.isArray(data))throw Error("JSONの形式が正しくありません。");
- if(data.format&&data.format!=="GOOD")throw Error("GOOD形式ではありません。");
+ if(data.format==="GAM_LOCAL_EXPORT_V1"){
+  if(!Array.isArray(data.artifacts))throw Error("バックアップ内にartifacts配列がありません。");
+  return{items:data.artifacts.map((a,i)=>({...a,id:a.id||"backup:"+i})),characters:Array.isArray(data.characters)?data.characters:[],source:"本アプリのバックアップ",version:"1"};
+ }
+ if(data.format&&data.format!=="GOOD")throw Error("GOOD形式または本アプリのバックアップではありません。");
  if(!Array.isArray(data.artifacts))throw Error("GOOD JSONのartifacts配列がありません。");
  const occurrences=new Map();
  const items=data.artifacts.map((a,i)=>{
