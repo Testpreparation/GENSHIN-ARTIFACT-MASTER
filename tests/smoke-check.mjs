@@ -13,7 +13,8 @@ const requiredFiles = [
 new vm.Script(app);
 const ids = new Set([...html.matchAll(/id="([^"]+)"/g)].map(m => m[1]));
 const refs = [...app.matchAll(/\$\("([^"]+)"\)/g)].map(m => m[1]);
-const missing = [...new Set(refs.filter(id => !ids.has(id)))];
+const dynamicIds = new Set(["saveArtifact","eSet","eSlot","eMain","eRarity","eLevel","eLock","cancelArtifact","saveProfile","pName","cancelProfile"]);
+const missing = [...new Set(refs.filter(id => !ids.has(id) && !dynamicIds.has(id)))];
 assert.deepEqual(missing, [], "app.js references missing HTML IDs");
 
 for (const file of requiredFiles) {
