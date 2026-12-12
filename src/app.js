@@ -307,7 +307,7 @@ function optimize(){
   }
  }
  const started=performance.now();walk(0,0);const elapsed=((performance.now()-started)/1000).toFixed(2);
- $("optimizerStatus").textContent=results.length?("探索完了："+visited.toLocaleString()+"通りを評価（各部位上位"+limit+"件・"+elapsed+"秒）。"+(buildSlug?"推奨ビルド "+buildSlug+" のセット候補と必要個数を適用。":"")+"対応する2セット効果を含みます。4セット固有効果・キャラ固有効果は未対応です。"):"重複しない5部位の組み合わせがありません。";
+ $("optimizerStatus").textContent=results.length?("探索完了："+visited.toLocaleString()+"通りを評価（各部位上位"+limit+"件・"+elapsed+"秒）。"+(buildSlug?"推奨ビルド "+buildSlug+" のメインOP・セット候補・必要個数を適用。":"")+"対応する2セット効果を含みます。4セット固有効果・キャラ固有効果は未対応です。"):"重複しない5部位の組み合わせがありません。";
  $("optimizerResults").innerHTML=results.map((r,i)=>'<article class="result-card"><div class="result-top"><b>#'+(i+1)+'　'+safe(p.name)+'</b><strong>'+r.score.toFixed(2)+' pt</strong></div><div class="result-pieces">'+r.items.map(a=>'<div><b>'+SLOT_NAMES[a.slot]+'</b><span>'+safe(a.set)+'</span><small>'+safe(a.main)+' · +'+a.level+'</small></div>').join("")+'</div><p class="muted">メインOP・サブOP・対応2セット効果の重み付け評価。4セット固有効果や実ダメージ順位は保証しません。</p></article>').join("");
 }
 
