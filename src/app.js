@@ -255,6 +255,11 @@ function recommendedSetKeys(build){
  for(const entry of build?.sets?.artifact_sets||[])for(const group of entry.groups||[])for(const item of group.items||[]){const key=normalizedKey(item.name);if(aliases[key])aliases[key].forEach(x=>allowed.add(normalizedKey(x)));else allowed.add(key);}
  return allowed;
 }
+function recommendedMainStatKeys(build,slot){
+ const values=build?.mainStats?.main_stats?.[slot];if(!Array.isArray(values)||!values.length)return null;
+ const map={"hp%":["hp_"],"atk%":["atk_"],"def%":["def_"],em:["eleMas"],er:["enerRech_"],"cr/cd":["critRate_","critDMG_"],"pyro-dmg":["pyro_dmg_"],"hydro-dmg":["hydro_dmg_"],"electro-dmg":["electro_dmg_"],"cryo-dmg":["cryo_dmg_"],"anemo-dmg":["anemo_dmg_"],"geo-dmg":["geo_dmg_"],"dendro-dmg":["dendro_dmg_"],"physical-dmg":["physical_dmg_"],"healing-bonus":["heal_"],hp:["hp"],atk:["atk"],def:["def"]};
+ const keys=new Set(values.flatMap(v=>map[v]||[]));return keys.size?keys:null;
+}
 function recommendedSetPatternsSatisfied(counts,build){
  const aliases={mh:["marechausseehunter"],"em-set":["wandererstroupe","gildeddreams","flowerofparadiselost"],"hp-set":["tenacityofthemillelith","vourukashasglow"],"atk-set":["gladiatorsfinale","shimenawasreminiscence","vermillionhereafter","echoesofanoffering","nighttimewhispersintheechoingwoods","fragmentofharmonicwhimsy","unfinishedreverie"],"er-set":["emblemofseveredfate","silkenmoonsserenade"],"physical-set":["bloodstainedchivalry","paleFlame"]};
  const hasPieces=(name,pieces)=>{const n=normalizedKey(name);const keys=aliases[n]||[n];return keys.some(k=>Object.entries(counts).some(([set,count])=>normalizedKey(set)===normalizedKey(k)&&count>=Number(pieces||2)));};
@@ -270,7 +275,8 @@ function optimize(){
  const limit=Number($("candidateLimit").value)||12;
  const buildSlug=$("optimizerBuild").value;const recommended=(state.recommendedBuilds||[]).find(b=>b.characterSlug===p.characterSlug&&b.buildSlug===buildSlug);const allowedSets=buildSlug&&recommended?recommendedSetKeys(recommended):new Set();
  const bySlot=SLOTS.map(slot=>{
-  const candidates=state.artifacts.filter(a=>a.slot===slot).map(a=>({...a,_score:statScore(a,p)})).sort((a,b)=>b._score-a._score);
+  const allowedMain=recommended?recommendedMainStatKeys(recommended,slot):null;
+  const candidates=state.artifacts.filter(a=>a.slot===slot&&(!allowedMain||allowedMain.has(statKey(a.mainKey||a.main)))).map(a=>({...a,_score:statScore(a,p)})).sort((a,b)=>b._score-a._score);
   if(!allowedSets.size)return candidates.slice(0,limit);
   const matching=candidates.filter(a=>allowedSets.has(normalizedKey(artifactSetKey(a)))).slice(0,Math.max(1,limit-1));
   const other=candidates.find(a=>!allowedSets.has(normalizedKey(artifactSetKey(a))));
