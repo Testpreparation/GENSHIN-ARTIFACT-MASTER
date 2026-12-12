@@ -276,7 +276,8 @@ function optimize(){
   if(depth===5){
    visited++;
    const counts=Object.fromEntries(setCounts);
-   if(recommended&&!recommendedSetPatternsSatisfied(counts,recommended))return;\n   const total=score+setBonusScore(counts,p);
+   if(recommended&&!recommendedSetPatternsSatisfied(counts,recommended))return;
+   const total=score+setBonusScore(counts,p);
    if(results.length<30||total>results[results.length-1].score){
     const result={score:total,items:[...picked],sets:counts};
     if(results.length<30)results.push(result);else results[29]=result;
