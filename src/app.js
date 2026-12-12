@@ -146,6 +146,38 @@ async function loadCharacterDatabase(){
  }catch(e){$("characterDbStatus").textContent="読み込み失敗："+e.message;}
  finally{btn.disabled=false;}
 }
+const OCR_STATS=[
+ {key:"hp_",label:"HP%",names:["HP上限","HP%"]},{key:"atk_",label:"攻撃力%",names:["攻撃力%"]},{key:"def_",label:"防御力%",names:["防御力%"]},
+ {key:"critRate_",label:"会心率",names:["会心率"]},{key:"critDMG_",label:"会心ダメージ",names:["会心ダメージ"]},{key:"enerRech_",label:"元素チャージ効率",names:["元素チャージ効率"]},{key:"eleMas",label:"元素熟知",names:["元素熟知"]},
+ {key:"physical_dmg_",label:"物理ダメージ",names:["物理ダメージ"]},{key:"pyro_dmg_",label:"炎元素ダメージ",names:["炎元素ダメージ"]},{key:"hydro_dmg_",label:"水元素ダメージ",names:["水元素ダメージ"]},{key:"electro_dmg_",label:"雷元素ダメージ",names:["雷元素ダメージ"]},{key:"cryo_dmg_",label:"氷元素ダメージ",names:["氷元素ダメージ"]},{key:"anemo_dmg_",label:"風元素ダメージ",names:["風元素ダメージ"]},{key:"geo_dmg_",label:"岩元素ダメージ",names:["岩元素ダメージ"]},{key:"dendro_dmg_",label:"草元素ダメージ",names:["草元素ダメージ"]},
+ {key:"hp",label:"HP",names:["HP"]},{key:"atk",label:"攻撃力",names:["攻撃力"]},{key:"def",label:"防御力",names:["防御力"]}
+];
+async function runArtifactOCR(){
+ const file=$("artifactImage").files?.[0];if(!file){$("ocrStatus").textContent="先に画像を選択してください。";return;}
+ if(!window.Tesseract){$("ocrStatus").textContent="OCRエンジンを読み込めません。通信状態を確認してください。";return;}
+ const btn=$("runArtifactOcr");btn.disabled=true;let worker=null;
+ try{
+  $("ocrStatus").textContent="OCRエンジンを準備中…";
+  worker=await window.Tesseract.createWorker("jpn+eng",1,{workerPath:"https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/worker.min.js",langPath:"https://tessdata.projectnaptha.com/4.0.0",corePath:"https://cdn.jsdelivr.net/npm/tesseract.js-core@5",logger:m=>{if(m.status)$("ocrStatus").textContent=m.status+(m.progress!==undefined?" "+Math.round(m.progress*100)+"%":"");}});
+  const result=await worker.recognize(file);$("ocrText").value=result.data.text||"";$("ocrStatus").textContent="読み取り完了。文字を確認し「下書き作成」を押してください。";
+ }catch(e){$("ocrStatus").textContent="OCR失敗："+e.message;}
+ finally{if(worker)try{await worker.terminate();}catch(e){}btn.disabled=false;}
+}
+function parseArtifactOCR(){
+ const text=$("ocrText").value||"";if(!text.trim()){alert("先に画像を読み取ってください。");return;}
+ const lines=text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),found=[];
+ for(const line of lines){for(const item of OCR_STATS){if(found.some(x=>x.key===item.key))continue;for(const name of item.names){const escaped=name.replace(/[.*+?^${}()|[\]\\]/g,"\\function optimize(){");const m=line.match(new RegExp(escaped+"\\s*[:：]?\\s*([+-]?\\d+(?:\\.\\d+)?)\\s*(?:%|％)?"));if(m){found.push({key:item.key,value:Number(m[1])});break;}}}}
+ if(!found.length){alert("ステータスを読み取れませんでした。文字を修正するか手動登録してください。");return;}
+ const set=(state.artifactSets||[]).find(s=>text.includes(s.name));
+ const slot=Object.entries(SLOT_NAMES).find(([k,n])=>text.includes(n))?.[0]||"flower";
+ const main=found[0],substats=found.slice(1,5);
+ const levelMatch=text.match(/\+(\d{1,2})\b/);
+ const rarityMatch=text.match(/(?:★\s*|☆\s*)([1-5])|([1-5])\s*★/);
+ const rarity=Number(rarityMatch?.[1]||rarityMatch?.[2]||5);
+ const name=set?.name||"セット名を選択してください";
+ openEditor({id:null,setKey:set?.slug||name,set:name,slot,mainKey:main.key,main:statLabel(main.key),level:Math.min(20,Number(levelMatch?.[1]??20)),rarity,substats,lock:false});
+ $("ocrStatus").textContent="下書きを作成しました。セット名・部位・メインOP・サブOPを確認して保存してください。";
+}
 function optimize(){
  const ix=Number($("optimizerProfile").value),p=state.profiles[ix];if(!p){$("optimizerStatus").textContent="先にキャラ設定を作成してください。";return;}
  const limit=Number($("candidateLimit").value)||12;
@@ -201,7 +233,7 @@ function restoreDamage(){
  for(const id of DAMAGE_FIELDS)if($(id))$(id).value=v[id];
 }
 
-$("loadCharacters").onclick=loadCharacterDatabase;$("loadArtifactSets").onclick=loadArtifactSetDatabase;$("characterSearch").addEventListener("input",render);$("characterCatalog").addEventListener("change",updateCharacterInfo);$("addCharacterProfile").onclick=()=>{const c=(state.characters||[]).find(x=>x.slug===$("characterCatalog").value);if(!c){alert("キャラクターを選択してください。");return;}let i=state.profiles.findIndex(p=>p.name===c.name);if(i<0){state.profiles.push({name:c.name,weights:{...DEFAULT_WEIGHTS},characterSlug:c.slug,element:c.elementText,weapon:c.weaponText});i=state.profiles.length-1;save();}editProfile(i);};
+$("runArtifactOcr").onclick=runArtifactOCR;$("parseArtifactOcr").onclick=parseArtifactOCR;$("artifactImage").addEventListener("change",()=>{$("ocrStatus").textContent=$("artifactImage").files?.[0]?.name||"画像未選択";});$("loadCharacters").onclick=loadCharacterDatabase;$("loadArtifactSets").onclick=loadArtifactSetDatabase;$("characterSearch").addEventListener("input",render);$("characterCatalog").addEventListener("change",updateCharacterInfo);$("addCharacterProfile").onclick=()=>{const c=(state.characters||[]).find(x=>x.slug===$("characterCatalog").value);if(!c){alert("キャラクターを選択してください。");return;}let i=state.profiles.findIndex(p=>p.name===c.name);if(i<0){state.profiles.push({name:c.name,weights:{...DEFAULT_WEIGHTS},characterSlug:c.slug,element:c.elementText,weapon:c.weaponText});i=state.profiles.length-1;save();}editProfile(i);};
 $("calculateDamage").onclick=calculateDamage;$("resetDamage").onclick=()=>{state.calculator={...DAMAGE_DEFAULTS};restoreDamage();$("damageResults").innerHTML="<p class=muted>初期値に戻しました。計算を実行してください。</p>";save();};restoreDamage();
 $("importGood").onclick=()=>$("goodFile").click();$("goodFile").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const parsed=normalizeGood(JSON.parse(await f.text()));if(!parsed.items.length)throw Error("聖遺物が0件です。");const map=new Map(state.artifacts.map(a=>[a.id,a]));parsed.items.forEach(a=>map.set(a.id,a));state.artifacts=[...map.values()];if(parsed.source==="本アプリのバックアップ"){state.profiles=parsed.profiles;state.uid=parsed.backup.uid;state.calculator=parsed.backup.calculator;state.characters=parsed.backup.characters;state.artifactSets=parsed.backup.artifactSets;}save();alert(parsed.items.length+"件を読み込みました（"+parsed.source+"）。");}catch(err){alert("読み込みエラー：\n"+err.message);}e.target.value="";};
 function exportBackup(){const blob=new Blob([JSON.stringify({format:"GAM_LOCAL_EXPORT_V2",...state},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="genshin-artifact-master-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
