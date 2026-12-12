@@ -3,11 +3,11 @@ const KEY="gam_local_v2";
 const $=id=>document.getElementById(id);
 const SLOTS=["flower","plume","sands","goblet","circlet"];
 const SLOT_NAMES={flower:"生の花",plume:"死の羽",sands:"時の砂",goblet:"空の杯",circlet:"理の冠"};
-const STAT_NAMES={hp:"HP",hp_:"HP%",atk:"攻撃力",atk_:"攻撃力%",def:"防御力",def_:"防御力%",critRate_:"会心率",critDMG_:"会心ダメージ",enerRech_:"元素チャージ効率",eleMas:"元素熟知",physical_dmg_:"物理ダメージ",anemo_dmg_:"風元素ダメージ",geo_dmg_:"岩元素ダメージ",electro_dmg_:"雷元素ダメージ",hydro_dmg_:"水元素ダメージ",pyro_dmg_:"炎元素ダメージ",cryo_dmg_:"氷元素ダメージ",dendro_dmg_:"草元素ダメージ",heal_:"与える治療効果",burst_dmg_:"元素爆発ダメージ",skill_dmg_:"元素スキルダメージ",normal_charged_dmg_:"通常・重撃ダメージ",charged_dmg_:"重撃ダメージ",normal_dmg_:"通常攻撃ダメージ",plunge_dmg_:"落下攻撃ダメージ"};
+const STAT_NAMES={hp:"HP",hp_:"HP%",atk:"攻撃力",atk_:"攻撃力%",def:"防御力",def_:"防御力%",critRate_:"会心率",critDMG_:"会心ダメージ",enerRech_:"元素チャージ効率",eleMas:"元素熟知",physical_dmg_:"物理ダメージ",anemo_dmg_:"風元素ダメージ",geo_dmg_:"岩元素ダメージ",electro_dmg_:"雷元素ダメージ",hydro_dmg_:"水元素ダメージ",pyro_dmg_:"炎元素ダメージ",cryo_dmg_:"氷元素ダメージ",dendro_dmg_:"草元素ダメージ",heal_:"与える治療効果",burst_dmg_:"元素爆発ダメージ",skill_dmg_:"元素スキルダメージ",normal_charged_dmg_:"通常・重撃ダメージ",charged_dmg_:"重撃ダメージ",normal_dmg_:"通常攻撃ダメージ",plunge_dmg_:"落下攻撃ダメージ",elemental_dmg_:"全元素ダメージ",shield_:"シールド強化"};
 const GOOD_STATS={FIGHT_PROP_HP:"hp",FIGHT_PROP_HP_PERCENT:"hp_",FIGHT_PROP_ATTACK:"atk",FIGHT_PROP_ATTACK_PERCENT:"atk_",FIGHT_PROP_DEFENSE:"def",FIGHT_PROP_DEFENSE_PERCENT:"def_",FIGHT_PROP_CRITICAL:"critRate_",FIGHT_PROP_CRITICAL_HURT:"critDMG_",FIGHT_PROP_CHARGE_EFFICIENCY:"enerRech_",FIGHT_PROP_ELEMENT_MASTERY:"eleMas",FIGHT_PROP_PHYSICAL_ADD_HURT:"physical_dmg_",FIGHT_PROP_HEAL_ADD:"heal_",FIGHT_PROP_FIRE_ADD_HURT:"pyro_dmg_",FIGHT_PROP_ELEC_ADD_HURT:"electro_dmg_",FIGHT_PROP_WATER_ADD_HURT:"hydro_dmg_",FIGHT_PROP_ICE_ADD_HURT:"cryo_dmg_",FIGHT_PROP_WIND_ADD_HURT:"anemo_dmg_",FIGHT_PROP_ROCK_ADD_HURT:"geo_dmg_",FIGHT_PROP_GRASS_ADD_HURT:"dendro_dmg_"};
 const SLOT_ALIASES={flower:"flower",EQUIP_BRACER:"flower",plume:"plume",EQUIP_NECKLACE:"plume",sands:"sands",EQUIP_SHOES:"sands",goblet:"goblet",EQUIP_RING:"goblet",circlet:"circlet",EQUIP_DRESS:"circlet"};
 const SET_NAMES={GladiatorsFinale:"剣闘士のフィナーレ",WanderersTroupe:"大地を流浪する楽団",NoblesseOblige:"旧貴族のしつけ",ViridescentVenerer:"翠緑の影",CrimsonWitchOfFlames:"燃え盛る炎の魔女",ThunderingFury:"雷のような怒り",BlizzardStrayer:"氷風を彷徨う勇士",ArchaicPetra:"悠久の磐岩",RetracingBolide:"逆飛びの流星",TenacityOfTheMillelith:"千岩牢固",PaleFlame:"蒼白の炎",ShimenawasReminiscence:"追憶のしめ縄",EmblemOfSeveredFate:"絶縁の旗印",HuskOfOpulentDreams:"華館夢醒形骸記",OceanHuedClam:"海染硨磲",VermillionHereafter:"辰砂往生録",EchoesOfAnOffering:"来歆の余響",DeepwoodMemories:"深林の記憶",GildedDreams:"金メッキの夢",DesertPavilionChronicle:"砂上の楼閣の史話",FlowerOfParadiseLost:"楽園の絶花",NymphsDream:"水仙の夢",VourukashasGlow:"花海甘露の光",MarechausseeHunter:"ファントムハンター",GoldenTroupe:"黄金の劇団",SongOfDaysPast:"在りし日の歌",FragmentOfHarmonicWhimsy:"諧律奇想の断章",UnfinishedReverie:"未完の熾夢",ScrollOfTheHeroOfCinderCity:"灰燼の都に立つ英雄の絵巻",ObsidianCodex:"黒曜の秘典",HeartOfDepth:"沈淪の心",NighttimeWhispersInTheEchoingWoods:"残響の森で囁かれる夜話",LongNightsOath:"長き夜の誓い",FinaleOfTheDeepGalleries:"深廊の終曲",SilkenMoonsSerenade:"月を紡ぐ夜の歌",AubadeOfMorningstarAndMoon:"暁の星と月の歌"};
-const DEFAULT_WEIGHTS={critRate_:2,critDMG_:1,atk_:0.8,enerRech_:0.5,eleMas:0.35,physical_dmg_:0.6,anemo_dmg_:0.6,geo_dmg_:0.6,electro_dmg_:0.6,hydro_dmg_:0.6,pyro_dmg_:0.6,cryo_dmg_:0.6,dendro_dmg_:0.6,burst_dmg_:0.5,skill_dmg_:0.5,normal_charged_dmg_:0.5,charged_dmg_:0.5,normal_dmg_:0.5,plunge_dmg_:0.5,atk:0.05,hp_:0.15,def_:0.1,hp:0.01,def:0.01};
+const DEFAULT_WEIGHTS={critRate_:2,critDMG_:1,atk_:0.8,enerRech_:0.5,eleMas:0.35,physical_dmg_:0.6,anemo_dmg_:0.6,geo_dmg_:0.6,electro_dmg_:0.6,hydro_dmg_:0.6,pyro_dmg_:0.6,cryo_dmg_:0.6,dendro_dmg_:0.6,burst_dmg_:0.5,skill_dmg_:0.5,normal_charged_dmg_:0.5,charged_dmg_:0.5,normal_dmg_:0.5,plunge_dmg_:0.5,elemental_dmg_:0.6,shield_:0.2,atk:0.05,hp_:0.15,def_:0.1,hp:0.01,def:0.01};
 let state=load();
 let editing=null;
 function fresh(){return{artifacts:[],profiles:[],uid:"",calculator:{},characters:[],artifactSets:[],version:2};}
@@ -65,7 +65,23 @@ const SET_2PC={NighttimeWhispersInTheEchoingWoods:{atk_:18},FragmentOfHarmonicWh
 function artifactSetKey(a){const raw=a.setKey||a.set||"";if(SET_2PC[raw])return raw;const found=Object.entries(SET_NAMES).find(([k,v])=>v===raw);if(found)return found[0];const loaded=(state.artifactSets||[]).find(s=>s.name===raw||String(s.id)===String(a.setId||""));return loaded?loaded.slug:raw;}
 function artifactSetSlug(a){const raw=a.setKey||a.set||"";const loaded=(state.artifactSets||[]).find(s=>s.slug.toLowerCase()===String(raw).toLowerCase()||s.name===raw||String(s.id)===String(a.setId||""));return loaded?loaded.slug:raw;}
 function artifactSetDisplayName(a){const raw=a.set||a.setKey||"";const loaded=(state.artifactSets||[]).find(s=>s.slug.toLowerCase()===String(a.setKey||"").toLowerCase()||s.name===raw||String(s.id)===String(a.setId||""));return loaded?.name||SET_NAMES[a.setKey]||raw;}
-function setBonusScore(counts,p){let score=0;for(const [key,count] of Object.entries(counts)){if(count<2)continue;const bonus=SET_2PC[key]||Object.entries(SET_2PC).find(([k])=>k.toLowerCase()===String(key).toLowerCase())?.[1];if(!bonus)continue;for(const [stat,value] of Object.entries(bonus))score+=(Number(p.weights?.[stat])||0)*value;}return score;}
+function parseSetBonusText(text){
+ const t=String(text||"");const bonus={};
+ const rules=[[/攻撃力\\+([\\d.]+)%/,"atk_"],[/HP(?:上限)?\\+([\\d.]+)%/,"hp_"],[/防御力\\+([\\d.]+)%/,"def_"],[/元素熟知\\+([\\d.]+)/,"eleMas"],[/元素チャージ効率\\+([\\d.]+)%/,"enerRech_"],[/炎元素ダメージ\\+([\\d.]+)%/,"pyro_dmg_"],[/水元素ダメージ\\+([\\d.]+)%/,"hydro_dmg_"],[/雷元素ダメージ\\+([\\d.]+)%/,"electro_dmg_"],[/氷元素ダメージ\\+([\\d.]+)%/,"cryo_dmg_"],[/風元素ダメージ\\+([\\d.]+)%/,"anemo_dmg_"],[/岩元素ダメージ\\+([\\d.]+)%/,"geo_dmg_"],[/草元素ダメージ\\+([\\d.]+)%/,"dendro_dmg_"],[/物理ダメージ\\+([\\d.]+)%/,"physical_dmg_"],[/全元素ダメージ\\+([\\d.]+)%/,"elemental_dmg_"],[/通常攻撃と重撃ダメージ\\+([\\d.]+)%/,"normal_charged_dmg_"],[/通常攻撃ダメージ\\+([\\d.]+)%/,"normal_dmg_"],[/重撃ダメージ\\+([\\d.]+)%/,"charged_dmg_"],[/落下攻撃(?:の与える)?ダメージ\\+([\\d.]+)%/,"plunge_dmg_"],[/元素スキル(?:の)?ダメージ\\+([\\d.]+)%/,"skill_dmg_"],[/元素爆発(?:の)?ダメージ\\+([\\d.]+)%/,"burst_dmg_"],[/与える治療効果\\+([\\d.]+)%/,"heal_"],[/シールド強化\\+([\\d.]+)%/,"shield_"]];
+ for(const [regex,key] of rules){const m=t.match(regex);if(m)bonus[key]=Number(m[1]);}
+ return Object.keys(bonus).length?bonus:null;
+}
+function setBonusScore(counts,p){
+ let score=0;
+ for(const [key,count] of Object.entries(counts)){
+  if(count<2)continue;
+  let bonus=SET_2PC[key]||Object.entries(SET_2PC).find(([k])=>k.toLowerCase()===String(key).toLowerCase())?.[1];
+  if(!bonus){const set=(state.artifactSets||[]).find(s=>s.slug.toLowerCase()===String(key).toLowerCase());bonus=parseSetBonusText(set?.effect2Pc);}
+  if(!bonus)continue;
+  for(const [stat,value] of Object.entries(bonus))score+=(Number(p.weights?.[stat])||0)*value;
+ }
+ return score;
+}
 function statScore(a,p){let score=0;for(const s of a.substats||[]){const k=statKey(s.key);score+=(Number(p.weights?.[k])||0)*numericStat(k,s.value);}const main=statKey(a.mainKey);const cap=MAIN_MAX[Number(a.rarity)]?.[main]||0;const maxLevel=Number(a.rarity)===5?20:Number(a.rarity)===4?16:Number(a.rarity)===3?12:Math.max(1,Number(a.rarity)*4);const levelRatio=Math.min(1,Math.max(0,Number(a.level)||0)/maxLevel);score+=(Number(p.weights?.[main])||0)*cap*(0.15+0.85*levelRatio);return score;}
 function profileSelectOptions(){return state.profiles.map((p,i)=>'<option value="'+i+'">'+safe(p.name)+'</option>').join("")||'<option value="">プロファイルなし</option>';}
 function render(){
