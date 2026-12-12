@@ -97,9 +97,27 @@ function optimize(){
  const limit=Number($("candidateLimit").value)||12;
  const bySlot=SLOTS.map(slot=>state.artifacts.filter(a=>a.slot===slot).map(a=>({...a,_score:statScore(a,p)})).sort((a,b)=>b._score-a._score).slice(0,limit));
  if(bySlot.some(a=>!a.length)){$("optimizerStatus").textContent="5部位すべてに聖遺物が必要です。足りない部位: "+SLOTS.filter((s,i)=>!bySlot[i].length).map(s=>SLOT_NAMES[s]).join("、");$("optimizerResults").innerHTML="";return;}
- const results=[],picked=[],used=new Set();let visited=0;
- function walk(depth,score){if(depth===5){visited++;const sets={};picked.forEach(a=>sets[a.setKey||a.set]=(sets[a.setKey||a.set]||0)+1);const setBonus=setBonusScore(sets,p);results.push({score:score+setBonus,items:[...picked],sets});results.sort((a,b)=>b.score-a.score);if(results.length>30)results.pop();return;}
-  for(const a of bySlot[depth]){if(used.has(a.id))continue;used.add(a.id);picked.push(a);walk(depth+1,score+a._score);picked.pop();used.delete(a.id);}
+ const results=[],picked=[],setCounts=new Map();let visited=0;
+ function walk(depth,score){
+  if(depth===5){
+   visited++;
+   const counts=Object.fromEntries(setCounts);
+   const total=score+setBonusScore(counts,p);
+   if(results.length<30||total>results[results.length-1].score){
+    const result={score:total,items:[...picked],sets:counts};
+    if(results.length<30)results.push(result);else results[29]=result;
+    results.sort((a,b)=>b.score-a.score);
+   }
+   return;
+  }
+  for(const a of bySlot[depth]){
+   picked.push(a);
+   const key=a.setKey||a.set;
+   setCounts.set(key,(setCounts.get(key)||0)+1);
+   walk(depth+1,score+a._score);
+   const next=setCounts.get(key)-1;if(next===0)setCounts.delete(key);else setCounts.set(key,next);
+   picked.pop();
+  }
  }
  const started=performance.now();walk(0,0);const elapsed=((performance.now()-started)/1000).toFixed(2);
  $("optimizerStatus").textContent=results.length?("探索完了："+visited.toLocaleString()+"通りを評価（各部位上位"+limit+"件・"+elapsed+"秒）。対応する2セット効果を含みます。4セット固有効果・キャラ固有効果は未対応です。"):"重複しない5部位の組み合わせがありません。";
