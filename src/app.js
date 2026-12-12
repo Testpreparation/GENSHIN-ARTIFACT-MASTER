@@ -217,6 +217,8 @@ async function loadRecommendedBuilds(){
 }
 function updateWeaponInfo(){
  const w=(state.weapons||[]).find(x=>x.slug===$("weaponCatalog").value);
+ const rank=Number($("weaponRefinement").value)||1;
+ const passive=w?.refinements?.[rank-1]||w?.passive;
  $("weaponInfo").innerHTML=w?'<b>'+safe(w.name)+'</b>　★'+safe(w.rarity)+' ／ '+safe(w.weaponText)+'<br>レベル1基礎攻撃力：'+safe(w.baseAtkValue)+' ／ サブステータス：'+safe(w.mainStatText||"なし")+' '+safe(w.baseStatText||"")+'<br>精錬ランク'+rank+'効果：'+safe(passive||"効果データなし"):'武器を選択すると情報を表示します。';
 }
 async function loadWeaponDatabase(){
