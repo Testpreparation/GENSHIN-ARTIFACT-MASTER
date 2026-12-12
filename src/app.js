@@ -135,7 +135,7 @@ $("importGood").onclick=()=>$("goodFile").click();$("goodFile").onchange=async e
 function exportBackup(){const blob=new Blob([JSON.stringify({format:"GAM_LOCAL_EXPORT_V2",...state},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="genshin-artifact-master-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $("exportData").onclick=exportBackup;$("importBackup").onclick=()=>$("goodFile").click();$("addArtifact").onclick=()=>openEditor(null);$("newProfile").onclick=()=>editProfile(null);$("runOptimizer").onclick=optimize;
 $("saveUid").onclick=()=>{const uid=$("uidInput").value.trim();if(uid&&!/^\d{9,10}$/.test(uid)){alert("UIDは9〜10桁の数字で入力してください。");return;}state.uid=uid;save();$("uidStatus").textContent=uid?"UIDを端末内に保存しました。":"UIDを削除しました。";};
-$("resetData").onclick=()=>{if(confirm("聖遺物・プロファイル・UIDをすべて削除します。この操作は元に戻せません。")){state=fresh();save();$("optimizerResults").innerHTML="";$("uidStatus").textContent="全データを削除しました。";}};
+$("resetData").onclick=()=>{if(confirm("聖遺物・プロファイル・UIDをすべて削除します。この操作は元に戻せません。")){state=fresh();restoreDamage();save();$("damageResults").innerHTML="<p class=muted>数値を入力して計算してください。</p>";$("optimizerResults").innerHTML="";$("uidStatus").textContent="全データを削除しました。";}};
 $("clearFilters").onclick=()=>{$("searchInput").value="";$("slotFilter").value="";$("rarityFilter").value="";$("lockFilter").value="";render();};
 ["searchInput","slotFilter","rarityFilter","lockFilter"].forEach(id=>$(id).addEventListener("input",render));
 document.addEventListener("click",e=>{
