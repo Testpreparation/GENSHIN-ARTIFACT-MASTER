@@ -24,7 +24,7 @@ function normalizeGood(data){
  if(data.format==="GAM_LOCAL_EXPORT_V1"||data.format==="GAM_LOCAL_EXPORT_V2"){if(!Array.isArray(data.artifacts))throw Error("バックアップのartifactsが不正です。");return{items:data.artifacts.map((a,i)=>({...a,id:a.id||"backup:"+i,legacySubstatsText:typeof a.substats==="string"?a.substats:(a.legacySubstatsText||""),substats:Array.isArray(a.substats)?a.substats:[]})),profiles:Array.isArray(data.profiles)?data.profiles:[],source:"本アプリのバックアップ"};}
  if(data.format!=="GOOD")throw Error("GOOD形式ではありません（format: GOOD が必要です）。");
  if(!Array.isArray(data.artifacts))throw Error("GOOD JSONにartifacts配列がありません。");
- const items=data.artifacts.map((a,i)=>{
+ const occurrences=new Map();\n const items=data.artifacts.map((a,i)=>{
   if(!a||typeof a!=="object")throw Error((i+1)+"件目の聖遺物データが不正です。");
   const setKey=a.setKey??a.set_key??a.setName??a.set??"";
   const slot=slotKey(a.slotKey??a.slot_key??a.slot??"");
