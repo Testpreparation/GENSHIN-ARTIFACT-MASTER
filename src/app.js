@@ -11,7 +11,7 @@ const DEFAULT_WEIGHTS={critRate_:2,critDMG_:1,atk_:0.8,enerRech_:0.5,eleMas:0.35
 let state=load();
 let editing=null;
 function fresh(){return{artifacts:[],profiles:[],uid:"",version:2};}
-function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.artifacts))return{...fresh(),...v,profiles:Array.isArray(v.profiles)?v.profiles:[]};const old=JSON.parse(localStorage.getItem("gam_local_v1"));if(old&&Array.isArray(old.artifacts))return{...fresh(),...old,profiles:[]};return fresh();}catch{return fresh();}}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.artifacts))return{...fresh(),...v,profiles:Array.isArray(v.profiles)?v.profiles:[]};const old=JSON.parse(localStorage.getItem("gam_local_v1"));if(old&&Array.isArray(old.artifacts))return{...fresh(),...old,profiles:[],artifacts:old.artifacts.map((a,i)=>({...a,id:a.id||"legacy:"+i,legacySubstatsText:typeof a.substats==="string"?a.substats:"",substats:Array.isArray(a.substats)?a.substats:[]}))};return fresh();}catch{return fresh();}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));render();}catch(e){alert("保存に失敗しました。ブラウザの空き容量を確認してください。");}}
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function statKey(k){if(!k)return"";if(STAT_NAMES[k])return k;if(GOOD_STATS[k])return GOOD_STATS[k];const x=String(k).replace(/^FIGHT_PROP_/,"");const map={HP_PERCENT:"hp_",ATTACK_PERCENT:"atk_",DEFENSE_PERCENT:"def_",CRITICAL:"critRate_",CRITICAL_HURT:"critDMG_",CHARGE_EFFICIENCY:"enerRech_",ELEMENT_MASTERY:"eleMas",HP:"hp",ATTACK:"atk",DEFENSE:"def"};return map[x]||k;}
@@ -21,7 +21,7 @@ function formatStat(k,v){if(v===undefined||v===null||v==="")return"";const n=Num
 function numericStat(k,v){let n=Number(v)||0;if(["hp_","atk_","def_","critRate_","critDMG_","enerRech_","physical_dmg_","anemo_dmg_","geo_dmg_","electro_dmg_","hydro_dmg_","pyro_dmg_","cryo_dmg_","dendro_dmg_","heal_"].includes(statKey(k))&&Math.abs(n)<=1)n*=100;return n;}
 function normalizeGood(data){
  if(!data||typeof data!=="object"||Array.isArray(data))throw Error("JSONの最上位はオブジェクトである必要があります。");
- if(data.format==="GAM_LOCAL_EXPORT_V1"||data.format==="GAM_LOCAL_EXPORT_V2"){if(!Array.isArray(data.artifacts))throw Error("バックアップのartifactsが不正です。");return{items:data.artifacts,profiles:Array.isArray(data.profiles)?data.profiles:[],source:"本アプリのバックアップ"};}
+ if(data.format==="GAM_LOCAL_EXPORT_V1"||data.format==="GAM_LOCAL_EXPORT_V2"){if(!Array.isArray(data.artifacts))throw Error("バックアップのartifactsが不正です。");return{items:data.artifacts.map((a,i)=>({...a,id:a.id||"backup:"+i,legacySubstatsText:typeof a.substats==="string"?a.substats:(a.legacySubstatsText||""),substats:Array.isArray(a.substats)?a.substats:[]})),profiles:Array.isArray(data.profiles)?data.profiles:[],source:"本アプリのバックアップ"};}
  if(data.format!=="GOOD")throw Error("GOOD形式ではありません（format: GOOD が必要です）。");
  if(!Array.isArray(data.artifacts))throw Error("GOOD JSONにartifacts配列がありません。");
  const items=data.artifacts.map((a,i)=>{
@@ -31,7 +31,7 @@ function normalizeGood(data){
   const mainKey=statKey(a.mainStatKey??a.main_stat_key??a.mainStat??"");
   const subs=Array.isArray(a.substats)?a.substats:Array.isArray(a.subStats)?a.subStats:[];
   const substats=subs.map(s=>({key:statKey(s.key??s.stat??""),value:numericStat(s.key??s.stat??"",s.value??s.append??0)})).filter(s=>s.key);
-  const item={id:"good:"+i+":"+setKey+":"+slot+":"+String(a.level),setKey,set:SET_NAMES[setKey]||setKey||"名称不明",slot,mainKey,main:statLabel(mainKey),level:Number(a.level??0),rarity:Number(a.rarity??5),substats,location:a.location||"",lock:Boolean(a.lock??a.locked??false)};
+  const signature=[setKey,slot,a.rarity??5,a.level??0,mainKey,JSON.stringify(substats),a.location||"",Boolean(a.lock??a.locked??false)].join("|");const occurrence=occurrences.get(signature)||0;occurrences.set(signature,occurrence+1);\n  const item={id:"good:"+signature+":copy:"+occurrence,setKey,set:SET_NAMES[setKey]||setKey||"名称不明",slot,mainKey,main:statLabel(mainKey),level:Number(a.level??0),rarity:Number(a.rarity??5),substats,location:a.location||"",lock:Boolean(a.lock??a.locked??false)};
   if(!SLOTS.includes(item.slot))throw Error((i+1)+"件目の部位を判定できません: "+String(a.slotKey??a.slot??"未指定"));
   return item;
  });
@@ -43,7 +43,7 @@ function render(){
  $("artifactCount").textContent=state.artifacts.length.toLocaleString("ja-JP");$("characterCount").textContent=state.profiles.length;$("storageState").textContent=(new Blob([JSON.stringify(state)]).size/1024).toFixed(1)+" KB";$("importStatus").textContent=state.artifacts.length+"件を端末内に保存中";
  const q=$("searchInput").value.toLowerCase(),slot=$("slotFilter").value,rarity=$("rarityFilter").value,lock=$("lockFilter").value;
  const rows=state.artifacts.filter(a=>(!q||(a.set+" "+a.setKey+" "+a.main+" "+(a.substats||[]).map(s=>statLabel(s.key)).join(" ")).toLowerCase().includes(q))&&(!slot||a.slot===slot)&&(!rarity||String(a.rarity)===rarity)&&(!lock||String(Boolean(a.lock))===lock));
- $("artifactRows").innerHTML=rows.map(a=>'<tr><td>'+safe(a.set)+'</td><td>'+safe(SLOT_NAMES[a.slot]||a.slot)+'</td><td>'+safe(a.main||statLabel(a.mainKey))+'</td><td>'+safe((a.substats||[]).map(s=>statLabel(s.key)+" "+formatStat(s.key,s.value)).join(" / "))+'</td><td>+'+safe(a.level)+'</td><td>★'+safe(a.rarity)+'</td><td>'+(a.lock?"🔒":"—")+'</td><td><button data-edit="'+safe(a.id)+'">編集</button> <button data-delete="'+safe(a.id)+'" class="danger">削除</button></td></tr>').join("")||'<tr><td colspan="8">該当する聖遺物はありません。</td></tr>';
+ $("artifactRows").innerHTML=rows.map(a=>'<tr><td>'+safe(a.set)+'</td><td>'+safe(SLOT_NAMES[a.slot]||a.slot)+'</td><td>'+safe(a.main||statLabel(a.mainKey))+'</td><td>'+safe((a.legacySubstatsText||"")+(a.substats||[]).map(s=>statLabel(s.key)+" "+formatStat(s.key,s.value)).join(" / "))+'</td><td>+'+safe(a.level)+'</td><td>★'+safe(a.rarity)+'</td><td>'+(a.lock?"🔒":"—")+'</td><td><button data-edit="'+safe(a.id)+'">編集</button> <button data-delete="'+safe(a.id)+'" class="danger">削除</button></td></tr>').join("")||'<tr><td colspan="8">該当する聖遺物はありません。</td></tr>';
  $("optimizerProfile").innerHTML=profileSelectOptions();
  $("profileList").innerHTML=state.profiles.map((p,i)=>'<article class="profile-card"><div><b>'+safe(p.name)+'</b><p class="muted">重視: '+safe(Object.entries(p.weights||{}).filter(x=>x[1]>0).map(x=>statLabel(x[0])).join("・"))+'</p></div><div><button data-profile-edit="'+i+'">編集</button> <button class="danger" data-profile-delete="'+i+'">削除</button></div></article>').join("")||'<p class="muted">プロファイルはまだありません。</p>';
  $("uidInput").value=state.uid||"";
