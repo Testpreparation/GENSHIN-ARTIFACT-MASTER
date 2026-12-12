@@ -116,7 +116,8 @@ const generatedProfile = JSON.parse(weightTest.store.value).profiles[0];
 assert.equal(generatedProfile.weights.critRate_, 1.2);
 assert.equal(generatedProfile.weights.eleMas, 1.0);
 
-assert.equal(context.setBonusScore({ newset: 2 }, { weights: { enerRech_: 0.5 } }), 0);
+const dynamicSetTest = makeContext({ artifacts: [], profiles: [], artifactSets: [{ slug: "newset", id: 1, name: "新セット", effect2Pc: "元素チャージ効率+20%" }] });
+assert.equal(dynamicSetTest.context.setBonusScore({ newset: 2 }, { weights: { enerRech_: 0.5 } }), 10);
 const parseBonus = context.parseSetBonusText("元素チャージ効率+20%");
 assert.equal(parseBonus.enerRech_, 20);
 
