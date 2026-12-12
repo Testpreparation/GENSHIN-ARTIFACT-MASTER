@@ -315,7 +315,8 @@ document.addEventListener("click",e=>{
  const ed=e.target.closest("[data-edit]");if(ed){const a=state.artifacts.find(x=>x.id===ed.dataset.edit);if(a)openEditor(a);}
  const del=e.target.closest("[data-delete]");if(del&&confirm("この聖遺物を削除しますか？")){state.artifacts=state.artifacts.filter(x=>x.id!==del.dataset.delete);save();}
  const pe=e.target.closest("[data-profile-edit]");if(pe)editProfile(Number(pe.dataset.profileEdit));
- const pd=e.target.closest("[data-profile-delete]");if(pd&&confirm("このプロファイルを削除しますか？")){state.profiles.splice(Number(pd.dataset.profileDelete),1);save();}\n const ab=e.target.closest("[data-apply-build]");if(ab)applyRecommendedWeights(ab.dataset.applyBuild);
+ const pd=e.target.closest("[data-profile-delete]");if(pd&&confirm("このプロファイルを削除しますか？")){state.profiles.splice(Number(pd.dataset.profileDelete),1);save();}
+ const ab=e.target.closest("[data-apply-build]");if(ab)applyRecommendedWeights(ab.dataset.applyBuild);
 });
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===t));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("hidden",x.id!=="view-"+t.dataset.view));});
 render();
