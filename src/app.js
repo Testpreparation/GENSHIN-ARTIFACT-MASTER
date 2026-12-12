@@ -19,9 +19,29 @@ function statLabel(k){return STAT_NAMES[statKey(k)]||String(k||"不明");}
 function slotKey(s){return SLOT_ALIASES[s]||s;}
 function formatStat(k,v){if(v===undefined||v===null||v==="")return"";const n=Number(v);if(!Number.isFinite(n))return String(v);return (["hp_","atk_","def_","critRate_","critDMG_","enerRech_","physical_dmg_","anemo_dmg_","geo_dmg_","electro_dmg_","hydro_dmg_","pyro_dmg_","cryo_dmg_","dendro_dmg_","heal_"].includes(statKey(k))?(n<=1?n*100:n).toFixed(1)+"%":String(n));}
 function numericStat(k,v){let n=Number(v)||0;if(["hp_","atk_","def_","critRate_","critDMG_","enerRech_","physical_dmg_","anemo_dmg_","geo_dmg_","electro_dmg_","hydro_dmg_","pyro_dmg_","cryo_dmg_","dendro_dmg_","heal_"].includes(statKey(k))&&Math.abs(n)<=1)n*=100;return n;}
+function normalizeEnka(data){
+ if(!Array.isArray(data.avatarInfoList))throw Error("Enka形式の公開展示データが見つかりません。");
+ const items=[];
+ data.avatarInfoList.forEach((avatar,ai)=>{
+  (avatar.equipList||[]).forEach((equip,ei)=>{
+   if(!equip.reliquary||!equip.flat)return;
+   const flat=equip.flat,slot=slotKey(flat.equipType);
+   if(!SLOTS.includes(slot))return;
+   const mainProp=flat.reliquaryMainstat||{};
+   const mainKey=statKey(mainProp.mainPropId||mainProp.key||"");
+   const substats=(flat.reliquarySubstats||[]).map(s=>{const key=statKey(s.appendPropId||s.key||s.mainPropId||"");return{key,value:numericStat(key,s.propValue??s.value??0)};}).filter(s=>s.key);
+   const setHash=Object.keys(flat.setNameTextHashMap||{})[0]||"unknown";
+   const rarity=Number(flat.rankLevel||5),level=Math.max(0,Number(equip.reliquary.level||1)-1);
+   const id="enka:"+String(avatar.avatarId||ai)+":"+String(equip.itemId||ei);
+   items.push({id,setKey:"EnkaSet:"+setHash,set:"セット名未解決（Enka ID "+setHash+"）",slot,mainKey,main:statLabel(mainKey),level,rarity,substats,location:String(avatar.avatarId||""),lock:false,source:"Enka"});
+  });
+ });
+ if(!items.length)throw Error("公開展示内に聖遺物が見つかりません。キャラクター詳細が公開されているか確認してください。");
+ return{items,profiles:[],source:"Enka.Network 公開展示"};
+}
 function normalizeGood(data){
  if(!data||typeof data!=="object"||Array.isArray(data))throw Error("JSONの最上位はオブジェクトである必要があります。");
- if(data.format==="GAM_LOCAL_EXPORT_V1"||data.format==="GAM_LOCAL_EXPORT_V2"){if(!Array.isArray(data.artifacts))throw Error("バックアップのartifactsが不正です。");return{items:data.artifacts.map((a,i)=>({...a,id:a.id||"backup:"+i,legacySubstatsText:typeof a.substats==="string"?a.substats:(a.legacySubstatsText||""),substats:Array.isArray(a.substats)?a.substats:[]})),profiles:Array.isArray(data.profiles)?data.profiles:[],source:"本アプリのバックアップ",backup:{uid:data.uid||"",calculator:data.calculator||{},characters:Array.isArray(data.characters)?data.characters:[],artifactSets:Array.isArray(data.artifactSets)?data.artifactSets:[]}};}
+ if(Array.isArray(data.avatarInfoList))return normalizeEnka(data);\n if(data.format==="GAM_LOCAL_EXPORT_V1"||data.format==="GAM_LOCAL_EXPORT_V2"){if(!Array.isArray(data.artifacts))throw Error("バックアップのartifactsが不正です。");return{items:data.artifacts.map((a,i)=>({...a,id:a.id||"backup:"+i,legacySubstatsText:typeof a.substats==="string"?a.substats:(a.legacySubstatsText||""),substats:Array.isArray(a.substats)?a.substats:[]})),profiles:Array.isArray(data.profiles)?data.profiles:[],source:"本アプリのバックアップ",backup:{uid:data.uid||"",calculator:data.calculator||{},characters:Array.isArray(data.characters)?data.characters:[],artifactSets:Array.isArray(data.artifactSets)?data.artifactSets:[]}};}
  if(data.format!=="GOOD")throw Error("GOOD形式ではありません（format: GOOD が必要です）。");
  if(!Array.isArray(data.artifacts))throw Error("GOOD JSONにartifacts配列がありません。");
  const occurrences=new Map();
@@ -55,7 +75,7 @@ function render(){
  const setInfo=(state.artifactSets||[]).find(s=>s.slug===$("artifactSetFilter").value);$("artifactSetInfo").innerHTML=setInfo?'<b>'+safe(setInfo.name)+'</b><br>2セット：'+safe(setInfo.effect2Pc||"効果情報なし")+'<br>4セット：'+safe(setInfo.effect4Pc||"効果情報なし"):((state.artifactSets||[]).length?"セットを選ぶと効果を表示します。":"セット情報を読み込むと、ここに効果が表示されます。");
  $("optimizerProfile").innerHTML=profileSelectOptions();
  $("profileList").innerHTML=state.profiles.map((p,i)=>'<article class="profile-card"><div><b>'+safe(p.name)+'</b><p class="muted">'+safe([p.element,p.weapon].filter(Boolean).join("・"))+'　重視: '+safe(Object.entries(p.weights||{}).filter(x=>x[1]>0).map(x=>statLabel(x[0])).join("・"))+'</p></div><div><button data-profile-edit="'+i+'">編集</button> <button class="danger" data-profile-delete="'+i+'">削除</button></div></article>').join("")||'<p class="muted">プロファイルはまだありません。</p>';
- $("uidInput").value=state.uid||"";
+ $("uidInput").value=state.uid||"";$("enkaLink").href=state.uid?"https://enka.network/api/uid/"+encodeURIComponent(state.uid)+"/":"#";$("enkaLink").classList.toggle("hidden",!state.uid);
  const selected=$("characterCatalog").value;const query=$("characterSearch").value.trim().toLowerCase();const filtered=(state.characters||[]).filter(c=>!query||(c.name+" "+c.title+" "+c.elementText+" "+c.weaponText+" "+c.slug).toLowerCase().includes(query));$("characterCatalog").innerHTML='<option value="">キャラクターを選択</option>'+filtered.map(c=>'<option value="'+safe(c.slug)+'">'+safe(c.name)+'（'+safe(c.elementText)+'・'+safe(c.weaponText)+'）</option>').join("");if(filtered.some(c=>c.slug===selected))$("characterCatalog").value=selected;updateCharacterInfo();$("characterDbStatus").textContent=state.characters?.length?state.characters.length+"件を端末内に保存済み":"未読み込み";$("artifactSetDbStatus").textContent=state.artifactSets?.length?state.artifactSets.length+"セットを端末内に保存済み":"未読み込み";
 }
 function openEditor(a){
