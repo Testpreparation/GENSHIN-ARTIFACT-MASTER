@@ -57,7 +57,7 @@ function makeContext(saved = {}) {
 const catalogState = {
   artifacts: [], profiles: [], uid: "123456789", calculator: { dAtk: 1500 },
   characters: [], artifactSets: [{ slug: "emblemofseveredfate", id: 15020, name: "絶縁の旗印" }],
-  weapons: [{ slug: "mistsplitter", name: "霧切の廻光" }],
+  weapons: [{ slug: "mistsplitter", name: "霧切の廻光", rarity: 5, weaponText: "片手剣", baseAtkValue: 47.5, mainStatText: "会心ダメージ", baseStatText: "9.6%", refinements: ["R1","R2","R3","R4","R5"] }],
   recommendedBuilds: [{ characterSlug: "hutao", buildSlug: "dps" }],
 };
 const { context, elements, document } = makeContext(catalogState);
@@ -100,6 +100,22 @@ assert.equal(backup.backup.uid, "123456789");
 assert.equal(backup.backup.weapons.length, 1);
 assert.equal(backup.backup.recommendedBuilds.length, 1);
 
+elements.get("weaponCatalog").value = "mistsplitter";
+elements.get("weaponRefinement").value = "5";
+context.updateWeaponInfo();
+assert.ok(elements.get("weaponInfo").innerHTML.includes("R5"));
+
+const weightTest = makeContext({
+  artifacts: [], profiles: [],
+  characters: [{ slug: "hutao", name: "胡桃", elementText: "炎", weaponText: "長柄武器" }],
+  recommendedBuilds: [{ characterSlug: "hutao", buildSlug: "dps", substats: { substats_priority: ["cr/cd", { name: "em" }, "hp%", "atk%"] } }],
+});
+weightTest.document.getElementById("characterCatalog").value = "hutao";
+weightTest.context.applyRecommendedWeights("dps");
+const generatedProfile = JSON.parse(weightTest.store.value).profiles[0];
+assert.equal(generatedProfile.weights.critRate_, 1.2);
+assert.equal(generatedProfile.weights.eleMas, 1.0);
+
 assert.equal(context.setBonusScore({ newset: 2 }, { weights: { enerRech_: 0.5 } }), 0);
 const parseBonus = context.parseSetBonusText("元素チャージ効率+20%");
 assert.equal(parseBonus.enerRech_, 20);
@@ -137,4 +153,4 @@ opt.context.optimize();
 assert.ok(opt.elements.get("optimizerStatus").textContent.includes("探索完了"));
 assert.ok(opt.elements.get("optimizerStatus").textContent.includes("必要個数"));
 
-console.log("PASS: syntax, HTML IDs, indexes, GOOD/Enka/backup parsing, OCR draft, damage formula and recommended-set optimizer.");
+console.log("PASS: syntax, HTML IDs, data indexes, GOOD/Enka/backup parsing, OCR draft, damage formula, weapon refinement, recommended weights and set-constrained optimizer.");
