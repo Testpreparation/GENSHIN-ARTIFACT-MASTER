@@ -92,7 +92,7 @@ async function loadCharacterDatabase(){
  }catch(e){$("characterDbStatus").textContent="読み込み失敗："+e.message;}
  finally{btn.disabled=false;}
 }
-\nfunction optimize(){
+function optimize(){
  const ix=Number($("optimizerProfile").value),p=state.profiles[ix];if(!p){$("optimizerStatus").textContent="先にキャラ設定を作成してください。";return;}
  const limit=Number($("candidateLimit").value)||12;
  const bySlot=SLOTS.map(slot=>state.artifacts.filter(a=>a.slot===slot).map(a=>({...a,_score:statScore(a,p)})).sort((a,b)=>b._score-a._score).slice(0,limit));
