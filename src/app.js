@@ -255,6 +255,16 @@ function recommendedSetKeys(build){
  for(const entry of build?.sets?.artifact_sets||[])for(const group of entry.groups||[])for(const item of group.items||[]){const key=normalizedKey(item.name);if(aliases[key])aliases[key].forEach(x=>allowed.add(normalizedKey(x)));else allowed.add(key);}
  return allowed;
 }
+function recommendedSetPatternsSatisfied(counts,build){
+ const aliases={mh:["marechausseehunter"],"em-set":["wandererstroupe","gildeddreams","flowerofparadiselost"],"hp-set":["tenacityofthemillelith","vourukashasglow"],"atk-set":["gladiatorsfinale","shimenawasreminiscence","vermillionhereafter","echoesofanoffering","nighttimewhispersintheechoingwoods","fragmentofharmonicwhimsy","unfinishedreverie"],"er-set":["emblemofseveredfate","silkenmoonsserenade"],"physical-set":["bloodstainedchivalry","paleFlame"]};
+ const hasPieces=(name,pieces)=>{const n=normalizedKey(name);const keys=aliases[n]||[n];return keys.some(k=>Object.entries(counts).some(([set,count])=>normalizedKey(set)===normalizedKey(k)&&count>=Number(pieces||2)));};
+ const patterns=build?.sets?.artifact_sets||[];if(!patterns.length)return true;
+ return patterns.some(pattern=>(pattern.groups||[]).every(group=>{
+  const items=group.items||[];if(!items.length)return true;
+  if(group.choose){const needed=Math.min(2,items.length);return items.filter(item=>hasPieces(item.name,item.pieces)).length>=needed;}
+  return items.every(item=>hasPieces(item.name,item.pieces));
+ }));
+}
 function optimize(){
  const ix=Number($("optimizerProfile").value),p=state.profiles[ix];if(!p){$("optimizerStatus").textContent="先にキャラ設定を作成してください。";return;}
  const limit=Number($("candidateLimit").value)||12;
@@ -266,7 +276,7 @@ function optimize(){
   if(depth===5){
    visited++;
    const counts=Object.fromEntries(setCounts);
-   const total=score+setBonusScore(counts,p);
+   if(recommended&&!recommendedSetPatternsSatisfied(counts,recommended))return;\n   const total=score+setBonusScore(counts,p);
    if(results.length<30||total>results[results.length-1].score){
     const result={score:total,items:[...picked],sets:counts};
     if(results.length<30)results.push(result);else results[29]=result;
@@ -284,7 +294,7 @@ function optimize(){
   }
  }
  const started=performance.now();walk(0,0);const elapsed=((performance.now()-started)/1000).toFixed(2);
- $("optimizerStatus").textContent=results.length?("探索完了："+visited.toLocaleString()+"通りを評価（各部位上位"+limit+"件・"+elapsed+"秒）。"+(buildSlug?"推奨ビルド "+buildSlug+" のセット候補に限定。":"")+"対応する2セット効果を含みます。4セット固有効果・キャラ固有効果は未対応です。"):"重複しない5部位の組み合わせがありません。";
+ $("optimizerStatus").textContent=results.length?("探索完了："+visited.toLocaleString()+"通りを評価（各部位上位"+limit+"件・"+elapsed+"秒）。"+(buildSlug?"推奨ビルド "+buildSlug+" のセット候補と必要個数を適用。":"")+"対応する2セット効果を含みます。4セット固有効果・キャラ固有効果は未対応です。"):"重複しない5部位の組み合わせがありません。";
  $("optimizerResults").innerHTML=results.map((r,i)=>'<article class="result-card"><div class="result-top"><b>#'+(i+1)+'　'+safe(p.name)+'</b><strong>'+r.score.toFixed(2)+' pt</strong></div><div class="result-pieces">'+r.items.map(a=>'<div><b>'+SLOT_NAMES[a.slot]+'</b><span>'+safe(a.set)+'</span><small>'+safe(a.main)+' · +'+a.level+'</small></div>').join("")+'</div><p class="muted">メインOP・サブOP・対応2セット効果の重み付け評価。4セット固有効果や実ダメージ順位は保証しません。</p></article>').join("");
 }
 
