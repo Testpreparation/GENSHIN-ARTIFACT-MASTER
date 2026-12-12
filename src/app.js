@@ -30,10 +30,10 @@ function normalizeEnka(data){
    const mainProp=flat.reliquaryMainstat||{};
    const mainKey=statKey(mainProp.mainPropId||mainProp.key||"");
    const substats=(flat.reliquarySubstats||[]).map(s=>{const key=statKey(s.appendPropId||s.key||s.mainPropId||"");return{key,value:numericStat(key,s.propValue??s.value??0)};}).filter(s=>s.key);
-   const setHash=Object.keys(flat.setNameTextHashMap||{})[0]||"unknown";
+   const icon=String(flat.icon||"");const match=icon.match(/UI_RelicIcon_(\d+)_/);const setId=match?match[1]:(Object.keys(flat.setNameTextHashMap||{})[0]||"unknown");const knownSet=(state.artifactSets||[]).find(s=>String(s.id)===String(setId));
    const rarity=Number(flat.rankLevel||5),level=Math.max(0,Number(equip.reliquary.level||1)-1);
    const id="enka:"+String(avatar.avatarId||ai)+":"+String(equip.itemId||ei);
-   items.push({id,setKey:"EnkaSet:"+setHash,set:"セット名未解決（Enka ID "+setHash+"）",slot,mainKey,main:statLabel(mainKey),level,rarity,substats,location:String(avatar.avatarId||""),lock:false,source:"Enka"});
+   items.push({id,setId,setKey:knownSet?knownSet.slug:"EnkaSet:"+setId,set:knownSet?knownSet.name:"セット名未解決（Enka ID "+setId+"）",slot,mainKey,main:statLabel(mainKey),level,rarity,substats,location:String(avatar.avatarId||""),lock:false,source:"Enka"});
   });
  });
  if(!items.length)throw Error("公開展示内に聖遺物が見つかりません。キャラクター詳細が公開されているか確認してください。");
