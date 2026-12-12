@@ -193,7 +193,7 @@ function calculateDamage(){
  const before=(atk*mult+flat)*(1+v.dBonus/100)*reaction;
  const normal=before*defense*resistance;
  const crit=normal*(1+cd),average=normal*(1+cr*cd);
- $("damageResults").innerHTML='<div class="damage-summary"><div><span>非会心ダメージ</span><strong>'+Math.round(normal).toLocaleString("ja-JP")+'</strong></div><div><span>会心ダメージ</span><strong>'+Math.round(crit).toLocaleString("ja-JP")+'</strong></div><div><span>期待値（平均）</span><strong>'+Math.round(average).toLocaleString("ja-JP")+'</strong></div></div><p class="muted">防御補正 '+(defense*100).toFixed(2)+'% ／ 耐性補正 '+(resistance*100).toFixed(2)+'% ／ 反応倍率 ×'+reaction.toFixed(2)+'（基礎×'+reactionBase.toFixed(2)+'・元素熟知 '+em.toFixed(0)+'）+'</p><p class="muted">会心率は'+(cr*100).toFixed(1)+'%として期待値に反映。会心率100%を超える分は切り捨てています。</p>';
+ $("damageResults").innerHTML='<div class="damage-summary"><div><span>非会心ダメージ</span><strong>'+Math.round(normal).toLocaleString("ja-JP")+'</strong></div><div><span>会心ダメージ</span><strong>'+Math.round(crit).toLocaleString("ja-JP")+'</strong></div><div><span>期待値（平均）</span><strong>'+Math.round(average).toLocaleString("ja-JP")+'</strong></div></div><p class="muted">防御補正 '+(defense*100).toFixed(2)+'% ／ 耐性補正 '+(resistance*100).toFixed(2)+'% ／ 反応倍率 ×'+reaction.toFixed(2)+'（基礎×'+reactionBase.toFixed(2)+'・元素熟知 '+em.toFixed(0)+'）</p><p class="muted">会心率は'+(cr*100).toFixed(1)+'%として期待値に反映。会心率100%を超える分は切り捨てています。</p>';
  state.calculator=v;save();
 }
 function restoreDamage(){
