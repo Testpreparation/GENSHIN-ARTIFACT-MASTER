@@ -3,3 +3,5 @@
 
 .character-db{margin:18px 0}.character-db .profile-row{align-items:center}.character-db .profile-row input{flex:1;min-width:190px}.character-db small{display:block;color:var(--muted);letter-spacing:0}.character-db #characterInfo{line-height:1.9;margin:10px 0}
 .ocr-panel{margin:16px 0}.ocr-panel input[type=file]{max-width:100%}.ocr-panel textarea{display:block;width:100%;resize:vertical;line-height:1.6;font-family:ui-monospace,monospace}.ocr-panel .actions{align-items:center}
+
+.recommended-builds{margin:14px 0}.recommend-card{padding:14px;margin:10px 0;border:1px solid var(--line);border-radius:7px;background:#0c1728}.recommend-card p{margin:7px 0}.recommended-builds details{margin-top:8px}
