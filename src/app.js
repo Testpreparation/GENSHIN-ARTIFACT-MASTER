@@ -29,7 +29,7 @@ function normalizeEnka(data){
    if(!SLOTS.includes(slot))return;
    const mainProp=flat.reliquaryMainstat||{};
    const mainKey=statKey(mainProp.mainPropId||mainProp.key||"");
-   const substats=(flat.reliquarySubstats||[]).map(s=>{const key=statKey(s.appendPropId||s.key||s.mainPropId||"");return{key,value:numericStat(key,s.propValue??s.value??0)};}).filter(s=>s.key);
+   const substats=(flat.reliquarySubstats||[]).map(s=>{const key=statKey(s.appendPropId||s.appendPropID||s.key||s.mainPropId||"");return{key,value:numericStat(key,s.propValue??s.value??0)};}).filter(s=>s.key);
    const icon=String(flat.icon||"");const match=icon.match(/UI_RelicIcon_(\d+)_/);const setId=match?match[1]:(Object.keys(flat.setNameTextHashMap||{})[0]||"unknown");const knownSet=(state.artifactSets||[]).find(s=>String(s.id)===String(setId));
    const rarity=Number(flat.rankLevel||5),level=Math.max(0,Number(equip.reliquary.level||1)-1);
    const id="enka:"+String(avatar.avatarId||ai)+":"+String(equip.itemId||ei);
