@@ -119,7 +119,7 @@ function editProfile(i){
 
 function updateCharacterInfo(){
  const c=(state.characters||[]).find(x=>x.slug===$("characterCatalog").value);
- $("characterInfo").innerHTML=c?'<b>'+safe(c.name)+'</b>　'+safe(c.title)+'<br>元素：'+safe(c.elementText)+' ／ 武器：'+safe(c.weaponText)+' ／ レアリティ：★'+safe(c.rarity)+'<br>所属：'+safe(c.region||"不明")+' ／ 突破ステータス：'+safe(c.substatText||"なし"):'キャラクターを選択すると基本情報を表示します。';
+ $("characterInfo").innerHTML=c?'<b>'+safe(c.name)+'</b>　'+safe(c.title)+'<br>元素：'+safe(c.elementText)+' ／ 武器：'+safe(c.weaponText)+' ／ レアリティ：★'+safe(c.rarity)+'<br>所属：'+safe(c.region||"不明")+' ／ 突破ステータス：'+safe(c.substatText||"なし")+(c.talents?.length?'<details><summary>天賦・固有天賦の説明</summary>'+c.talents.map(t=>'<p><b>'+safe(t.name)+'</b><br>'+safe(t.description).replaceAll("\\n","<br>")+'</p>').join("")+'</details>':''):'キャラクターを選択すると基本情報を表示します。';
 }
 async function loadArtifactSetDatabase(){
  const btn=$("loadArtifactSets");btn.disabled=true;$("artifactSetDbStatus").textContent="セット一覧を取得中…";
@@ -140,7 +140,7 @@ async function loadCharacterDatabase(){
   const index=await fetch("./data/characters-index.json").then(r=>{if(!r.ok)throw Error("キャラクター索引を取得できません。");return r.json();});
   const slugs=index.slugs;if(!Array.isArray(slugs)||!slugs.length)throw Error("キャラクター索引の形式が不正です。");
   const out=new Array(slugs.length);let cursor=0,done=0,failed=0;
-  async function worker(){while(true){const i=cursor++;if(i>=slugs.length)return;const slug=slugs[i];try{const res=await fetch("https://raw.githubusercontent.com/theBowja/genshin-db/main/src/data/Japanese/characters/"+encodeURIComponent(slug)+".json");if(!res.ok)throw Error("HTTP "+res.status);const d=await res.json();out[i]={slug,id:d.id,name:d.name,title:d.title||"",rarity:d.rarity,weaponType:d.weaponType,weaponText:d.weaponText||"",elementType:d.elementType,elementText:d.elementText||"",region:d.region||"",substatType:d.substatType||"",substatText:d.substatText||"",qualityType:d.qualityType||""};}catch(e){failed++;}done++;if(done%10===0||done===slugs.length)$("characterDbStatus").textContent="読み込み中 "+done+"/"+slugs.length+"（失敗 "+failed+"）";}}
+  async function worker(){while(true){const i=cursor++;if(i>=slugs.length)return;const slug=slugs[i];try{const [res,tres]=await Promise.all([fetch("https://raw.githubusercontent.com/theBowja/genshin-db/main/src/data/Japanese/characters/"+encodeURIComponent(slug)+".json"),fetch("https://raw.githubusercontent.com/theBowja/genshin-db/main/src/data/Japanese/talents/"+encodeURIComponent(slug)+".json")]);if(!res.ok)throw Error("HTTP "+res.status);const d=await res.json();let talents=[];if(tres.ok){try{const t=await tres.json();talents=["combat1","combat2","combat3","passive1","passive2","passive3"].filter(k=>t[k]?.name).map(k=>({type:k,name:t[k].name,description:t[k].description||""}));}catch(e){}}out[i]={slug,id:d.id,name:d.name,title:d.title||"",rarity:d.rarity,weaponType:d.weaponType,weaponText:d.weaponText||"",elementType:d.elementType,elementText:d.elementText||"",region:d.region||"",substatType:d.substatType||"",substatText:d.substatText||"",qualityType:d.qualityType||"",talents};}catch(e){failed++;}done++;if(done%10===0||done===slugs.length)$("characterDbStatus").textContent="読み込み中 "+done+"/"+slugs.length+"（失敗 "+failed+"）";}}
   await Promise.all(Array.from({length:8},()=>worker()));
   state.characters=out.filter(Boolean);save();
   $("characterDbStatus").textContent=state.characters.length+"件を読み込みました。失敗："+failed+"件。";
