@@ -10,7 +10,7 @@ const SET_NAMES={GladiatorsFinale:"剣闘士のフィナーレ",WanderersTroupe:
 const DEFAULT_WEIGHTS={critRate_:2,critDMG_:1,atk_:0.8,enerRech_:0.5,eleMas:0.35,atk:0.05,hp_:0.15,def_:0.1,hp:0.01,def:0.01};
 let state=load();
 let editing=null;
-function fresh(){return{artifacts:[],profiles:[],uid:"",version:2};}
+function fresh(){return{artifacts:[],profiles:[],uid:"",calculator:{},version:2};}
 function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.artifacts))return{...fresh(),...v,profiles:Array.isArray(v.profiles)?v.profiles:[]};const old=JSON.parse(localStorage.getItem("gam_local_v1"));if(old&&Array.isArray(old.artifacts))return{...fresh(),...old,profiles:[],artifacts:old.artifacts.map((a,i)=>({...a,id:a.id||"legacy:"+i,legacySubstatsText:typeof a.substats==="string"?a.substats:"",substats:Array.isArray(a.substats)?a.substats:[]}))};return fresh();}catch{return fresh();}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));render();}catch(e){alert("保存に失敗しました。ブラウザの空き容量を確認してください。");}}
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -84,7 +84,30 @@ function optimize(){
  $("optimizerStatus").textContent=results.length?("探索完了："+visited.toLocaleString()+"通りを評価（各部位上位"+limit+"件・"+elapsed+"秒）。セット効果やキャラ固有効果はスコアに含みません。"):"重複しない5部位の組み合わせがありません。";
  $("optimizerResults").innerHTML=results.map((r,i)=>'<article class="result-card"><div class="result-top"><b>#'+(i+1)+'　'+safe(p.name)+'</b><strong>'+r.score.toFixed(2)+' pt</strong></div><div class="result-pieces">'+r.items.map(a=>'<div><b>'+SLOT_NAMES[a.slot]+'</b><span>'+safe(a.set)+'</span><small>'+safe(a.main)+' · +'+a.level+'</small></div>').join("")+'</div><p class="muted">サブOP評価合計。実際のダメージ順位を保証するものではありません。</p></article>').join("");
 }
-$("importGood").onclick=()=>$("goodFile").click();$("goodFile").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const parsed=normalizeGood(JSON.parse(await f.text()));if(!parsed.items.length)throw Error("聖遺物が0件です。");const map=new Map(state.artifacts.map(a=>[a.id,a]));parsed.items.forEach(a=>map.set(a.id,a));state.artifacts=[...map.values()];if(parsed.profiles.length)state.profiles=parsed.profiles;save();alert(parsed.items.length+"件を読み込みました（"+parsed.source+"）。");}catch(err){alert("読み込みエラー：\n"+err.message);}e.target.value="";};
+
+const DAMAGE_FIELDS=["dAtk","dMultiplier","dFlat","dBonus","dCritRate","dCritDmg","dCharLevel","dEnemyLevel","dRes","dDefShred","dDefIgnore","dReaction"];
+const DAMAGE_DEFAULTS={dAtk:2000,dMultiplier:200,dFlat:0,dBonus:46.6,dCritRate:70,dCritDmg:140,dCharLevel:90,dEnemyLevel:90,dRes:10,dDefShred:0,dDefIgnore:0,dReaction:1};
+function calculateDamage(){
+ const v={};for(const id of DAMAGE_FIELDS){const el=$(id);v[id]=Number(el.value);if(!Number.isFinite(v[id]))v[id]=DAMAGE_DEFAULTS[id];}
+ const atk=Math.max(0,v.dAtk),mult=Math.max(0,v.dMultiplier)/100,flat=Math.max(0,v.dFlat);
+ const cr=Math.min(1,Math.max(0,v.dCritRate/100)),cd=Math.max(0,v.dCritDmg/100);
+ const charLv=Math.min(100,Math.max(1,v.dCharLevel)),enemyLv=Math.min(200,Math.max(1,v.dEnemyLevel));
+ const shred=Math.min(1,Math.max(0,v.dDefShred/100)),ignore=Math.min(1,Math.max(0,v.dDefIgnore/100));
+ const res=v.dRes/100;
+ const defense=(charLv+100)/((charLv+100)+(enemyLv+100)*(1-shred)*(1-ignore));
+ const resistance=res<0?1-res/2:res<0.75?1-res:1/(4*res+1);
+ const reaction=Math.max(0,v.dReaction);
+ const before=(atk*mult+flat)*(1+v.dBonus/100)*reaction;
+ const normal=before*defense*resistance;
+ const crit=normal*(1+cd),average=normal*(1+cr*cd);
+ $("damageResults").innerHTML='<div class="damage-summary"><div><span>非会心ダメージ</span><strong>'+Math.round(normal).toLocaleString("ja-JP")+'</strong></div><div><span>会心ダメージ</span><strong>'+Math.round(crit).toLocaleString("ja-JP")+'</strong></div><div><span>期待値（平均）</span><strong>'+Math.round(average).toLocaleString("ja-JP")+'</strong></div></div><p class="muted">防御補正 '+(defense*100).toFixed(2)+'% ／ 耐性補正 '+(resistance*100).toFixed(2)+'% ／ 反応倍率 ×'+reaction.toFixed(2)+'</p><p class="muted">会心率は'+(cr*100).toFixed(1)+'%として期待値に反映。会心率100%を超える分は切り捨てています。</p>';
+ state.calculator=v;save();
+}
+function restoreDamage(){
+ const v={...DAMAGE_DEFAULTS,...(state.calculator||{})};
+ for(const id of DAMAGE_FIELDS)if($(id))$(id).value=v[id];
+}
+\n$("calculateDamage").onclick=calculateDamage;$("resetDamage").onclick=()=>{state.calculator={...DAMAGE_DEFAULTS};restoreDamage();$("damageResults").innerHTML="<p class=muted>初期値に戻しました。計算を実行してください。</p>";save();};restoreDamage();\n$("importGood").onclick=()=>$("goodFile").click();$("goodFile").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const parsed=normalizeGood(JSON.parse(await f.text()));if(!parsed.items.length)throw Error("聖遺物が0件です。");const map=new Map(state.artifacts.map(a=>[a.id,a]));parsed.items.forEach(a=>map.set(a.id,a));state.artifacts=[...map.values()];if(parsed.profiles.length)state.profiles=parsed.profiles;save();alert(parsed.items.length+"件を読み込みました（"+parsed.source+"）。");}catch(err){alert("読み込みエラー：\n"+err.message);}e.target.value="";};
 function exportBackup(){const blob=new Blob([JSON.stringify({format:"GAM_LOCAL_EXPORT_V2",...state},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="genshin-artifact-master-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $("exportData").onclick=exportBackup;$("importBackup").onclick=()=>$("goodFile").click();$("addArtifact").onclick=()=>openEditor(null);$("newProfile").onclick=()=>editProfile(null);$("runOptimizer").onclick=optimize;
 $("saveUid").onclick=()=>{const uid=$("uidInput").value.trim();if(uid&&!/^\d{9,10}$/.test(uid)){alert("UIDは9〜10桁の数字で入力してください。");return;}state.uid=uid;save();$("uidStatus").textContent=uid?"UIDを端末内に保存しました。":"UIDを削除しました。";};
