@@ -166,7 +166,7 @@ async function runArtifactOCR(){
 function parseArtifactOCR(){
  const text=$("ocrText").value||"";if(!text.trim()){alert("先に画像を読み取ってください。");return;}
  const lines=text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),found=[];
- for(const line of lines){for(const item of OCR_STATS){if(found.some(x=>x.key===item.key))continue;for(const name of item.names){const escaped=name.replace(/[.*+?^${}()|[\]\\]/g,"\\function optimize(){");const m=line.match(new RegExp(escaped+"\\s*[:：]?\\s*([+-]?\\d+(?:\\.\\d+)?)\\s*(?:%|％)?"));if(m){found.push({key:item.key,value:Number(m[1])});break;}}}}
+ for(const line of lines){for(const item of OCR_STATS){if(found.some(x=>x.key===item.key))continue;for(const name of item.names){const m=line.match(new RegExp(name+"\\s*[:：]?\\s*([+-]?\\d+(?:\\.\\d+)?)\\s*(?:%|％)?"));if(m){found.push({key:item.key,value:Number(m[1])});break;}}}}
  if(!found.length){alert("ステータスを読み取れませんでした。文字を修正するか手動登録してください。");return;}
  const set=(state.artifactSets||[]).find(s=>text.includes(s.name));
  const slot=Object.entries(SLOT_NAMES).find(([k,n])=>text.includes(n))?.[0]||"flower";
