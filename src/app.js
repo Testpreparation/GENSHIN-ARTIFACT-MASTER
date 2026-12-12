@@ -10,8 +10,8 @@ const SET_NAMES={GladiatorsFinale:"剣闘士のフィナーレ",WanderersTroupe:
 const DEFAULT_WEIGHTS={critRate_:2,critDMG_:1,atk_:0.8,enerRech_:0.5,eleMas:0.35,atk:0.05,hp_:0.15,def_:0.1,hp:0.01,def:0.01};
 let state=load();
 let editing=null;
-function fresh(){return{artifacts:[],profiles:[],uid:"",calculator:{},version:2};}
-function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.artifacts))return{...fresh(),...v,profiles:Array.isArray(v.profiles)?v.profiles:[]};const old=JSON.parse(localStorage.getItem("gam_local_v1"));if(old&&Array.isArray(old.artifacts))return{...fresh(),...old,profiles:[],artifacts:old.artifacts.map((a,i)=>({...a,id:a.id||"legacy:"+i,legacySubstatsText:typeof a.substats==="string"?a.substats:"",substats:Array.isArray(a.substats)?a.substats:[]}))};return fresh();}catch{return fresh();}}
+function fresh(){return{artifacts:[],profiles:[],uid:"",calculator:{},characters:[],version:2};}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.artifacts))return{...fresh(),...v,profiles:Array.isArray(v.profiles)?v.profiles:[],characters:Array.isArray(v.characters)?v.characters:[]};const old=JSON.parse(localStorage.getItem("gam_local_v1"));if(old&&Array.isArray(old.artifacts))return{...fresh(),...old,profiles:[],artifacts:old.artifacts.map((a,i)=>({...a,id:a.id||"legacy:"+i,legacySubstatsText:typeof a.substats==="string"?a.substats:"",substats:Array.isArray(a.substats)?a.substats:[]}))};return fresh();}catch{return fresh();}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));render();}catch(e){alert("保存に失敗しました。ブラウザの空き容量を確認してください。");}}
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function statKey(k){if(!k)return"";if(STAT_NAMES[k])return k;if(GOOD_STATS[k])return GOOD_STATS[k];const x=String(k).replace(/^FIGHT_PROP_/,"");const map={HP_PERCENT:"hp_",ATTACK_PERCENT:"atk_",DEFENSE_PERCENT:"def_",CRITICAL:"critRate_",CRITICAL_HURT:"critDMG_",CHARGE_EFFICIENCY:"enerRech_",ELEMENT_MASTERY:"eleMas",HP:"hp",ATTACK:"atk",DEFENSE:"def"};return map[x]||k;}
@@ -51,7 +51,7 @@ function render(){
  $("artifactRows").innerHTML=rows.map(a=>'<tr><td>'+safe(a.set)+'</td><td>'+safe(SLOT_NAMES[a.slot]||a.slot)+'</td><td>'+safe(a.main||statLabel(a.mainKey))+'</td><td>'+safe((a.legacySubstatsText||"")+(a.substats||[]).map(s=>statLabel(s.key)+" "+formatStat(s.key,s.value)).join(" / "))+'</td><td>+'+safe(a.level)+'</td><td>★'+safe(a.rarity)+'</td><td>'+(a.lock?"🔒":"—")+'</td><td><button data-edit="'+safe(a.id)+'">編集</button> <button data-delete="'+safe(a.id)+'" class="danger">削除</button></td></tr>').join("")||'<tr><td colspan="8">該当する聖遺物はありません。</td></tr>';
  $("optimizerProfile").innerHTML=profileSelectOptions();
  $("profileList").innerHTML=state.profiles.map((p,i)=>'<article class="profile-card"><div><b>'+safe(p.name)+'</b><p class="muted">重視: '+safe(Object.entries(p.weights||{}).filter(x=>x[1]>0).map(x=>statLabel(x[0])).join("・"))+'</p></div><div><button data-profile-edit="'+i+'">編集</button> <button class="danger" data-profile-delete="'+i+'">削除</button></div></article>').join("")||'<p class="muted">プロファイルはまだありません。</p>';
- $("uidInput").value=state.uid||"";
+ $("uidInput").value=state.uid||"";\n const selected=$("characterCatalog").value;const query=$("characterSearch").value.trim().toLowerCase();const filtered=(state.characters||[]).filter(c=>!query||(c.name+" "+c.title+" "+c.elementText+" "+c.weaponText+" "+c.slug).toLowerCase().includes(query));$("characterCatalog").innerHTML='<option value="">キャラクターを選択</option>'+filtered.map(c=>'<option value="'+safe(c.slug)+'">'+safe(c.name)+'（'+safe(c.elementText)+'・'+safe(c.weaponText)+'）</option>').join("");if(filtered.some(c=>c.slug===selected))$("characterCatalog").value=selected;updateCharacterInfo();$("characterDbStatus").textContent=state.characters?.length?state.characters.length+"件を端末内に保存済み":"未読み込み";
 }
 function openEditor(a){
  editing=a?.id||null;const v=a||{setKey:"",set:"",slot:"flower",mainKey:"hp",main:"HP",level:0,rarity:5,substats:[],lock:false};
@@ -73,7 +73,25 @@ function editProfile(i){
  $("saveProfile").onclick=()=>{const name=$("pName").value.trim();if(!name){alert("キャラクター名を入力してください。");return;}const weights={};document.querySelectorAll("[data-weight]").forEach(x=>weights[x.dataset.weight]=Math.max(0,Number(x.value)||0));const next={name,weights};if(i===null)state.profiles.push(next);else state.profiles[i]=next;$("profileEditor").classList.add("hidden");save();};
  $("cancelProfile").onclick=()=>$("profileEditor").classList.add("hidden");
 }
-function optimize(){
+
+function updateCharacterInfo(){
+ const c=(state.characters||[]).find(x=>x.slug===$("characterCatalog").value);
+ $("characterInfo").innerHTML=c?'<b>'+safe(c.name)+'</b>　'+safe(c.title)+'<br>元素：'+safe(c.elementText)+' ／ 武器：'+safe(c.weaponText)+' ／ レアリティ：★'+safe(c.rarity)+'<br>所属：'+safe(c.region||"不明")+' ／ 突破ステータス：'+safe(c.substatText||"なし"):'キャラクターを選択すると基本情報を表示します。';
+}
+async function loadCharacterDatabase(){
+ const btn=$("loadCharacters");btn.disabled=true;$("characterDbStatus").textContent="データ一覧を取得中…";
+ try{
+  const index=await fetch("./data/characters-index.json").then(r=>{if(!r.ok)throw Error("キャラクター索引を取得できません。");return r.json();});
+  const slugs=index.slugs;if(!Array.isArray(slugs)||!slugs.length)throw Error("キャラクター索引の形式が不正です。");
+  const out=new Array(slugs.length);let cursor=0,done=0,failed=0;
+  async function worker(){while(true){const i=cursor++;if(i>=slugs.length)return;const slug=slugs[i];try{const res=await fetch("https://raw.githubusercontent.com/theBowja/genshin-db/main/src/data/Japanese/characters/"+encodeURIComponent(slug)+".json");if(!res.ok)throw Error("HTTP "+res.status);const d=await res.json();out[i]={slug,id:d.id,name:d.name,title:d.title||"",rarity:d.rarity,weaponType:d.weaponType,weaponText:d.weaponText||"",elementType:d.elementType,elementText:d.elementText||"",region:d.region||"",substatType:d.substatType||"",substatText:d.substatText||"",qualityType:d.qualityType||""};}catch(e){failed++;}done++;if(done%10===0||done===slugs.length)$("characterDbStatus").textContent="読み込み中 "+done+"/"+slugs.length+"（失敗 "+failed+"）";}}
+  await Promise.all(Array.from({length:8},()=>worker()));
+  state.characters=out.filter(Boolean);save();
+  $("characterDbStatus").textContent=state.characters.length+"件を読み込みました。失敗："+failed+"件。";
+ }catch(e){$("characterDbStatus").textContent="読み込み失敗："+e.message;}
+ finally{btn.disabled=false;}
+}
+\nfunction optimize(){
  const ix=Number($("optimizerProfile").value),p=state.profiles[ix];if(!p){$("optimizerStatus").textContent="先にキャラ設定を作成してください。";return;}
  const limit=Number($("candidateLimit").value)||12;
  const bySlot=SLOTS.map(slot=>state.artifacts.filter(a=>a.slot===slot).map(a=>({...a,_score:statScore(a,p)})).sort((a,b)=>b._score-a._score).slice(0,limit));
@@ -110,7 +128,7 @@ function restoreDamage(){
  for(const id of DAMAGE_FIELDS)if($(id))$(id).value=v[id];
 }
 
-$("calculateDamage").onclick=calculateDamage;$("resetDamage").onclick=()=>{state.calculator={...DAMAGE_DEFAULTS};restoreDamage();$("damageResults").innerHTML="<p class=muted>初期値に戻しました。計算を実行してください。</p>";save();};restoreDamage();
+$("loadCharacters").onclick=loadCharacterDatabase;$("characterSearch").addEventListener("input",render);$("characterCatalog").addEventListener("change",updateCharacterInfo);$("addCharacterProfile").onclick=()=>{const c=(state.characters||[]).find(x=>x.slug===$("characterCatalog").value);if(!c){alert("キャラクターを選択してください。");return;}let i=state.profiles.findIndex(p=>p.name===c.name);if(i<0){state.profiles.push({name:c.name,weights:{...DEFAULT_WEIGHTS},characterSlug:c.slug,element:c.elementText,weapon:c.weaponText});i=state.profiles.length-1;save();}editProfile(i);};\n$("calculateDamage").onclick=calculateDamage;$("resetDamage").onclick=()=>{state.calculator={...DAMAGE_DEFAULTS};restoreDamage();$("damageResults").innerHTML="<p class=muted>初期値に戻しました。計算を実行してください。</p>";save();};restoreDamage();
 $("importGood").onclick=()=>$("goodFile").click();$("goodFile").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const parsed=normalizeGood(JSON.parse(await f.text()));if(!parsed.items.length)throw Error("聖遺物が0件です。");const map=new Map(state.artifacts.map(a=>[a.id,a]));parsed.items.forEach(a=>map.set(a.id,a));state.artifacts=[...map.values()];if(parsed.profiles.length)state.profiles=parsed.profiles;save();alert(parsed.items.length+"件を読み込みました（"+parsed.source+"）。");}catch(err){alert("読み込みエラー：\n"+err.message);}e.target.value="";};
 function exportBackup(){const blob=new Blob([JSON.stringify({format:"GAM_LOCAL_EXPORT_V2",...state},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="genshin-artifact-master-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $("exportData").onclick=exportBackup;$("importBackup").onclick=()=>$("goodFile").click();$("addArtifact").onclick=()=>openEditor(null);$("newProfile").onclick=()=>editProfile(null);$("runOptimizer").onclick=optimize;
