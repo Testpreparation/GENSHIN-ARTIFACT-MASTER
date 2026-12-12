@@ -61,7 +61,7 @@ UIDで取得できるのは公開設定されたキャラクター展示情報�
 
 ## 開発・公開
 
-静的HTML/CSS/JavaScriptで動作します。サーバー、課金API、ビルド工程は不要です。GitHub PagesはGitHub Actionsで公開します。
+静的HTML/CSS/JavaScriptで動作します。サーバー、課金API、ビルド工程は不要です。GitHub PagesはGitHub Actionsで公開します。`tests/smoke-check.mjs` をNode.js 22で実行する自動スモークテストも追加しています。
 
 ## 参考
 
