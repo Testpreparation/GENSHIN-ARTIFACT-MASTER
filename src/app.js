@@ -178,8 +178,23 @@ function renderRecommendedBuilds(slug){
   const setText=sets.map(g=>(g.groups||[]).map(group=>(group.items||[]).map(it=>recommendationSetName(it.name)+" "+it.pieces+"セット").join(" ＋ ")).join(" ／ ")).join("　｜　");
   const conditional=(b.sets?.conditional||[]).map(g=>(g.groups||[]).map(group=>(group.items||[]).map(it=>recommendationSetName(it.name)+" "+it.pieces+"セット").join(" ＋ ")).join(" ／ ")).join("　｜　");
   const notes=(b.substats?.substats_priority||[]).filter(x=>typeof x==="object"&&x.note?.en).map(x=>x.note.en).join(" ");
-  return '<article class="recommend-card"><b>'+safe(b.buildSlug.replaceAll("-"," "))+'</b><p><b>メインOP：</b>'+safe(mains||"記載なし")+'</p><p><b>サブOP優先度：</b>'+safe(priority||"記載なし")+'</p><p><b>聖遺物セット：</b>'+safe(setText||"記載なし")+'</p>'+(conditional?'<p><b>条件付き候補：</b>'+safe(conditional)+'</p>':"")+(notes?'<p class="muted">'+safe(notes)+'</p>':"")+'</article>';
+  return '<article class="recommend-card"><b>'+safe(b.buildSlug.replaceAll("-"," "))+'</b><p><b>メインOP：</b>'+safe(mains||"記載なし")+'</p><p><b>サブOP優先度：</b>'+safe(priority||"記載なし")+'</p><p><b>聖遺物セット：</b>'+safe(setText||"記載なし")+'</p>'+(conditional?'<p><b>条件付き候補：</b>'+safe(conditional)+'</p>':"")+(notes?'<p class="muted">'+safe(notes)+'</p>':"")+'<button data-apply-build="'+safe(b.buildSlug)+'">この優先度を評価に適用</button><p class="muted">優先順位を仮の数値重みに変換します。適用後に調整してください。</p></article>';
  }).join("");
+}
+function applyRecommendedWeights(buildSlug){
+ const c=(state.characters||[]).find(x=>x.slug===$("characterCatalog").value);
+ const b=(state.recommendedBuilds||[]).find(x=>x.characterSlug===c?.slug&&x.buildSlug===buildSlug);
+ if(!c||!b){alert("キャラクターまたは推奨ビルドが見つかりません。");return;}
+ const priority=b.substats?.substats_priority||[];
+ const map={"cr/cd":["critRate_","critDMG_"],em:["eleMas"],"hp%":["hp_"],"atk%":["atk_"],"def%":["def_"],er:["enerRech_"],atk:["atk"],hp:["hp"],def:["def"]};
+ const weights={};Object.keys(STAT_NAMES).forEach(k=>weights[k]=0);
+ let rank=0;
+ for(const item of priority){const key=typeof item==="string"?item:item.name;const targets=map[key];if(!targets)continue;const weight=Math.max(0.25,1.2-rank*0.2);targets.forEach(k=>weights[k]=weight);rank++;}
+ if(!rank){alert("この推奨データからサブOP優先度を数値化できませんでした。");return;}
+ let i=state.profiles.findIndex(p=>p.characterSlug===c.slug||p.name===c.name);
+ const next={name:c.name,characterSlug:c.slug,element:c.elementText,weapon:c.weaponText,weights};
+ if(i<0){state.profiles.push(next);i=state.profiles.length-1;}else state.profiles[i]={...state.profiles[i],...next};
+ save();editProfile(i);
 }
 async function loadRecommendedBuilds(){
  const c=(state.characters||[]).find(x=>x.slug===$("characterCatalog").value);if(!c){$("recommendedBuilds").textContent="先にキャラクターを選択してください。";return;}
@@ -300,7 +315,7 @@ document.addEventListener("click",e=>{
  const ed=e.target.closest("[data-edit]");if(ed){const a=state.artifacts.find(x=>x.id===ed.dataset.edit);if(a)openEditor(a);}
  const del=e.target.closest("[data-delete]");if(del&&confirm("この聖遺物を削除しますか？")){state.artifacts=state.artifacts.filter(x=>x.id!==del.dataset.delete);save();}
  const pe=e.target.closest("[data-profile-edit]");if(pe)editProfile(Number(pe.dataset.profileEdit));
- const pd=e.target.closest("[data-profile-delete]");if(pd&&confirm("このプロファイルを削除しますか？")){state.profiles.splice(Number(pd.dataset.profileDelete),1);save();}
+ const pd=e.target.closest("[data-profile-delete]");if(pd&&confirm("このプロファイルを削除しますか？")){state.profiles.splice(Number(pd.dataset.profileDelete),1);save();}\n const ab=e.target.closest("[data-apply-build]");if(ab)applyRecommendedWeights(ab.dataset.applyBuild);
 });
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===t));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("hidden",x.id!=="view-"+t.dataset.view));});
 render();
