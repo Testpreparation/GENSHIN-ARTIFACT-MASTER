@@ -51,7 +51,7 @@ function makeContext(saved = {}) {
     fetch: async () => ({ ok: false, status: 404, json: async () => ({}) }),
   });
   vm.runInContext(app, context);
-  return { context, elements, store };
+  return { context, elements, store, document };
 }
 
 const catalogState = {
@@ -60,7 +60,7 @@ const catalogState = {
   weapons: [{ slug: "mistsplitter", name: "霧切の廻光" }],
   recommendedBuilds: [{ characterSlug: "hutao", buildSlug: "dps" }],
 };
-const { context, elements } = makeContext(catalogState);
+const { context, elements, document } = makeContext(catalogState);
 
 const good = context.normalizeGood({
   format: "GOOD", version: 3,
@@ -104,7 +104,7 @@ assert.equal(context.setBonusScore({ newset: 2 }, { weights: { enerRech_: 0.5 } 
 const parseBonus = context.parseSetBonusText("元素チャージ効率+20%");
 assert.equal(parseBonus.enerRech_, 20);
 
-elements.get("ocrText").value = "絶縁の旗印\n生の花\nHP 4780\n会心率 3.9%\n会心ダメージ 7.8%\n攻撃力 5.3%\n元素チャージ効率 5.2%\n+20";
+document.getElementById("ocrText").value = "絶縁の旗印\n生の花\nHP 4780\n会心率 3.9%\n会心ダメージ 7.8%\n攻撃力 5.3%\n元素チャージ効率 5.2%\n+20";
 context.parseArtifactOCR();
 assert.ok(elements.get("artifactEditor").innerHTML.includes("絶縁の旗印"));
 
