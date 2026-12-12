@@ -41,7 +41,8 @@ function normalizeEnka(data){
 }
 function normalizeGood(data){
  if(!data||typeof data!=="object"||Array.isArray(data))throw Error("JSONの最上位はオブジェクトである必要があります。");
- if(Array.isArray(data.avatarInfoList))return normalizeEnka(data);\n if(data.format==="GAM_LOCAL_EXPORT_V1"||data.format==="GAM_LOCAL_EXPORT_V2"){if(!Array.isArray(data.artifacts))throw Error("バックアップのartifactsが不正です。");return{items:data.artifacts.map((a,i)=>({...a,id:a.id||"backup:"+i,legacySubstatsText:typeof a.substats==="string"?a.substats:(a.legacySubstatsText||""),substats:Array.isArray(a.substats)?a.substats:[]})),profiles:Array.isArray(data.profiles)?data.profiles:[],source:"本アプリのバックアップ",backup:{uid:data.uid||"",calculator:data.calculator||{},characters:Array.isArray(data.characters)?data.characters:[],artifactSets:Array.isArray(data.artifactSets)?data.artifactSets:[]}};}
+ if(Array.isArray(data.avatarInfoList))return normalizeEnka(data);
+ if(data.format==="GAM_LOCAL_EXPORT_V1"||data.format==="GAM_LOCAL_EXPORT_V2"){if(!Array.isArray(data.artifacts))throw Error("バックアップのartifactsが不正です。");return{items:data.artifacts.map((a,i)=>({...a,id:a.id||"backup:"+i,legacySubstatsText:typeof a.substats==="string"?a.substats:(a.legacySubstatsText||""),substats:Array.isArray(a.substats)?a.substats:[]})),profiles:Array.isArray(data.profiles)?data.profiles:[],source:"本アプリのバックアップ",backup:{uid:data.uid||"",calculator:data.calculator||{},characters:Array.isArray(data.characters)?data.characters:[],artifactSets:Array.isArray(data.artifactSets)?data.artifactSets:[]}};}
  if(data.format!=="GOOD")throw Error("GOOD形式ではありません（format: GOOD が必要です）。");
  if(!Array.isArray(data.artifacts))throw Error("GOOD JSONにartifacts配列がありません。");
  const occurrences=new Map();
