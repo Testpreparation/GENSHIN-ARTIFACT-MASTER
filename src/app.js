@@ -22,7 +22,9 @@ function normalizeGood(data){
   const subs=Array.isArray(a.substats)?a.substats:[];
   const substats=subs.map(s=>statName(s.key??s.stat??"")+" "+(s.value??s.append??"")).join(" / ");
   const item={setKey,set:SET_NAMES[setKey]||setKey||"名称不明",name:SET_NAMES[setKey]||setKey||"名称不明",slot,main:statName(mainKey),mainKey,level:Number(a.level??0),rarity:Number(a.rarity??5),substats,location:a.location||"",lock:Boolean(a.lock)};
-  item.id=makeId(item);
+  const signature=makeId(item)+"|"+item.location+"|"+item.lock;
+  const occurrence=occurrences.get(signature)||0;occurrences.set(signature,occurrence+1);
+  item.id=signature+"|copy:"+occurrence;
   return item;
  });
  const chars=data.characters?(Array.isArray(data.characters)?data.characters:Object.keys(data.characters)): [];
