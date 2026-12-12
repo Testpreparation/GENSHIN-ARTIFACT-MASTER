@@ -14,7 +14,8 @@ function normalizeGood(data){
  if(!data||typeof data!=="object"||Array.isArray(data))throw Error("JSONの形式が正しくありません。");
  if(data.format&&data.format!=="GOOD")throw Error("GOOD形式ではありません。");
  if(!Array.isArray(data.artifacts))throw Error("GOOD JSONのartifacts配列がありません。");
- const occurrences=new Map();\n const items=data.artifacts.map((a,i)=>{
+ const occurrences=new Map();
+ const items=data.artifacts.map((a,i)=>{
   if(!a||typeof a!=="object")throw Error((i+1)+"件目のデータが不正です。");
   const setKey=a.setKey??a.set_key??a.setName??a.set??"";
   const slot=a.slotKey??a.slot_key??a.slot??"";
