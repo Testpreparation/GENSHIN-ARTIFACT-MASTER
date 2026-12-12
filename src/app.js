@@ -269,7 +269,13 @@ function optimize(){
  const ix=Number($("optimizerProfile").value),p=state.profiles[ix];if(!p){$("optimizerStatus").textContent="先にキャラ設定を作成してください。";return;}
  const limit=Number($("candidateLimit").value)||12;
  const buildSlug=$("optimizerBuild").value;const recommended=(state.recommendedBuilds||[]).find(b=>b.characterSlug===p.characterSlug&&b.buildSlug===buildSlug);const allowedSets=buildSlug&&recommended?recommendedSetKeys(recommended):new Set();
- const bySlot=SLOTS.map(slot=>state.artifacts.filter(a=>a.slot===slot&&(!allowedSets.size||allowedSets.has(normalizedKey(artifactSetKey(a))))).map(a=>({...a,_score:statScore(a,p)})).sort((a,b)=>b._score-a._score).slice(0,limit));
+ const bySlot=SLOTS.map(slot=>{
+  const candidates=state.artifacts.filter(a=>a.slot===slot).map(a=>({...a,_score:statScore(a,p)})).sort((a,b)=>b._score-a._score);
+  if(!allowedSets.size)return candidates.slice(0,limit);
+  const matching=candidates.filter(a=>allowedSets.has(normalizedKey(artifactSetKey(a)))).slice(0,Math.max(1,limit-1));
+  const other=candidates.find(a=>!allowedSets.has(normalizedKey(artifactSetKey(a))));
+  return [...matching,...(other?[other]:[])].sort((a,b)=>b._score-a._score).slice(0,limit);
+ });
  if(bySlot.some(a=>!a.length)){$("optimizerStatus").textContent=(buildSlug?"推奨ビルドのセット条件を満たす聖遺物が不足しています。":"5部位すべてに聖遺物が必要です。")+"足りない部位: "+SLOTS.filter((s,i)=>!bySlot[i].length).map(s=>SLOT_NAMES[s]).join("、");$("optimizerResults").innerHTML="";return;}
  const results=[],picked=[],setCounts=new Map();let visited=0;
  function walk(depth,score){
